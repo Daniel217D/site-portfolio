@@ -2,8 +2,8 @@
 import { projects } from '~/entities/project'
 
 useSeoMeta({
-  title: 'Portfolio ML Showcase',
-  description: 'Static portfolio for ML projects, presentations, and demos.'
+  title: 'Портфолио ML-проектов',
+  description: 'Статическое портфолио для ML-проектов, презентаций и интерактивных демо.'
 })
 </script>
 
@@ -12,17 +12,17 @@ useSeoMeta({
     <section class="section">
       <div class="container">
         <p class="eyebrow">
-          Portfolio ML Showcase
+          Портфолио ML-проектов
         </p>
         <h1 class="headline">
-          ML projects with readable context and hands-on demos.
+          ML-проекты с понятным контекстом и интерактивными демо.
         </h1>
         <p class="lead">
-          Static portfolio for project pages, Reveal.js presentations, and client-side demo integrations with external ML APIs.
+          Статический сайт для страниц проектов, презентаций Reveal.js и клиентских демо, которые подключаются к внешним ML API.
         </p>
         <div class="link-row">
           <NuxtLink class="button-link" to="/p">
-            View projects
+            Смотреть проекты
           </NuxtLink>
           <a class="button-link secondary" href="https://revealjs.com/" target="_blank" rel="noreferrer">
             Reveal.js
@@ -34,7 +34,7 @@ useSeoMeta({
     <section class="section">
       <div class="container">
         <p class="eyebrow">
-          Alpha catalog
+          Альфа-каталог
         </p>
         <div class="grid">
           <NuxtLink
@@ -51,4 +51,3 @@ useSeoMeta({
     </section>
   </main>
 </template>
-

@@ -6,6 +6,13 @@ export default defineNuxtConfig({
   srcDir: 'src/',
   modules: ['@nuxt/eslint'],
   css: ['~/assets/css/main.css'],
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: 'ru'
+      }
+    }
+  },
   typescript: {
     strict: true,
     typeCheck: true
@@ -22,4 +29,3 @@ export default defineNuxtConfig({
     }
   }
 })
-

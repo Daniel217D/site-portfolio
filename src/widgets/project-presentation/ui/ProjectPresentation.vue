@@ -28,9 +28,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="presentation-section" aria-label="Project presentation">
+  <section class="presentation-section" aria-label="Презентация проекта">
     <p class="eyebrow">
-      Presentation
+      Презентация
     </p>
     <div ref="deckElement" class="reveal presentation-deck">
       <div class="slides">
@@ -39,15 +39,15 @@ onMounted(async () => {
           <p>{{ props.project.summary }}</p>
         </section>
         <section>
-          <h2>Approach</h2>
+          <h2>Подход</h2>
           <p class="fragment">
-            Static project page
+            Статическая страница проекта
           </p>
           <p class="fragment">
-            Embedded Reveal.js story
+            Встроенная презентация Reveal.js
           </p>
           <p class="fragment">
-            Client-side demo API integration
+            Клиентская интеграция с demo API
           </p>
         </section>
       </div>

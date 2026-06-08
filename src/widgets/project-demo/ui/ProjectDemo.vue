@@ -27,7 +27,7 @@ async function submitDemo() {
 
   try {
     if (!demoApi.url) {
-      throw new Error('Demo API URL is not configured yet.')
+      throw new Error('URL demo API пока не настроен.')
     }
 
     const response = await $fetch<{ result?: string }>(demoApi.url, {
@@ -38,37 +38,37 @@ async function submitDemo() {
       }
     })
 
-    state.result = response.result || 'Demo API returned an empty result.'
+    state.result = response.result || 'Demo API вернул пустой результат.'
     state.status = 'success'
   } catch (error) {
-    state.error = error instanceof Error ? error.message : 'Demo request failed.'
+    state.error = error instanceof Error ? error.message : 'Не удалось выполнить demo-запрос.'
     state.status = 'error'
   }
 }
 </script>
 
 <template>
-  <section class="demo-section" aria-label="Project demo">
+  <section class="demo-section" aria-label="Демо проекта">
     <div>
       <p class="eyebrow">
-        Demo
+        Демо
       </p>
-      <h2>Try the API-backed flow</h2>
+      <h2>Проверь demo-сценарий</h2>
       <p>
-        The alpha demo uses public runtime configuration and is ready to connect once the external endpoint is available.
+        Альфа-демо использует публичную runtime-конфигурацию и будет готово к подключению, когда внешний адрес API станет доступен.
       </p>
     </div>
 
     <form class="demo-form" @submit.prevent="submitDemo">
-      <label for="demo-input">Input text</label>
+      <label for="demo-input">Текст для анализа</label>
       <textarea
         id="demo-input"
         v-model="input"
         rows="4"
-        placeholder="Type a short sentence for the demo request"
+        placeholder="Введите короткую фразу для демо-запроса"
       />
       <button type="submit" :disabled="!canSubmit">
-        {{ state.status === 'loading' ? 'Running...' : 'Run demo' }}
+        {{ state.status === 'loading' ? 'Выполняется...' : 'Запустить демо' }}
       </button>
     </form>
 
@@ -148,4 +148,3 @@ button:disabled {
   color: #9b2f1f;
 }
 </style>
-
