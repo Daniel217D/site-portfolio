@@ -4,7 +4,7 @@
 
 ## Общий принцип
 
-Перед реализацией агент сначала определяет тип задачи, затем сверяется с соответствующими спецификациями в `specs/` и рабочими инструкциями в `.codex/skills/`.
+Перед реализацией агент сначала определяет тип задачи, затем сверяется с соответствующими спецификациями в `specs/` и рабочими инструкциями в `.claude/skills/`.
 
 Спецификации являются источником требований.
 
@@ -20,39 +20,39 @@ Skills являются источником прикладных правил �
 Для архитектуры и структуры:
 
 * `specs/architecture.md`
-* `.codex/skills/project-structure.md`
-* `.codex/skills/fsd-rules.md`
+* `.claude/skills/project-structure.md`
+* `.claude/skills/fsd-rules.md`
 
 Для маршрутов и страниц:
 
 * `specs/routing.md`
 * `specs/projects.md`
-* `.codex/skills/nuxt-page.md`
+* `.claude/skills/nuxt-page.md`
 
 Для demo-интеграций:
 
 * `specs/demo-api.md`
-* `.codex/skills/demo-component.md`
+* `.claude/skills/demo-component.md`
 
 Для презентаций:
 
 * `specs/architecture.md`
-* `.codex/skills/reveal-presentation.md`
+* `.claude/skills/reveal-presentation.md`
 
 Для проверок качества:
 
 * `specs/testing.md`
-* `.codex/skills/testing.md`
+* `.claude/skills/testing.md`
 
 Для Docker и CI/CD:
 
 * `specs/ci-cd.md`
-* `.codex/skills/ci-cd.md`
+* `.claude/skills/ci-cd.md`
 
 Для работы с Git:
 
 * `specs/git-workflow.md`
-* `.codex/skills/git-workflow.md`
+* `.claude/skills/git-workflow.md`
 
 ## Порядок работы агента
 

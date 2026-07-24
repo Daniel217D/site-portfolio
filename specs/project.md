@@ -127,7 +127,7 @@ README должен содержать:
 Необходимо создать набор переиспользуемых инструкций:
 
 ```text
-.codex/
+.claude/
 └── skills/
     ├── project-structure.md
     ├── fsd-rules.md

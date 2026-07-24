@@ -1,3 +1,8 @@
+---
+name: testing
+description: Обязательные проверки качества и Definition of Done (typecheck, lint, test:unit, generate). Использовать перед завершением задачи и при написании/запуске тестов.
+---
+
 # Testing
 
 ## Назначение

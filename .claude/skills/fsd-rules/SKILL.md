@@ -1,3 +1,8 @@
+---
+name: fsd-rules
+description: Рабочие правила Feature-Sliced Design — зоны ответственности слоёв и решения о размещении кода. Использовать при архитектурных решениях по widgets/features/entities/shared.
+---
+
 # FSD Rules
 
 ## Назначение

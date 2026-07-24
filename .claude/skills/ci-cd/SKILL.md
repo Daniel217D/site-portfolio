@@ -1,3 +1,8 @@
+---
+name: ci-cd
+description: Конвенции Docker и GitHub Actions проекта. Использовать при изменении Dockerfile.dev, docker-compose или .github/workflows.
+---
+
 # CI/CD
 
 ## Назначение

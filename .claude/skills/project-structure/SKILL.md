@@ -1,3 +1,8 @@
+---
+name: project-structure
+description: Правила размещения новых файлов по FSD-слоям в src/ (app/pages/widgets/features/entities/shared). Использовать при создании файлов и решении, в какой слой поместить код.
+---
+
 # Project Structure
 
 ## Назначение
