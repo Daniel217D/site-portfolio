@@ -1,38 +1,38 @@
 # Portfolio ML Showcase
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Назначение
+# Purpose
 
-Этот документ является верхнеуровневой рамочной спецификацией проекта.
+This document is the top-level framework specification for the project.
 
-Статический сайт-портфолио для демонстрации ML-проектов.
+A static portfolio site for showcasing ML projects.
 
-Сайт содержит:
+The site contains:
 
-* главную страницу;
-* каталог проектов;
-* страницы отдельных проектов;
-* презентации на базе Reveal.js;
-* интерактивные демо для взаимодействия с ML-моделями через внешний API.
-
----
-
-# Подход к разработке
-
-Проект использует Spec-Driven Development.
-
-Перед реализацией функциональности необходимо обновить соответствующую спецификацию.
-
-Код является реализацией спецификаций, а не источником требований.
+* a home page;
+* a project catalog;
+* individual project pages;
+* presentations built on Reveal.js;
+* interactive demos for interacting with ML models through an external API.
 
 ---
 
-# Технологический стек
+# Development Approach
+
+The project uses Spec-Driven Development.
+
+Before implementing functionality, the corresponding specification must be updated.
+
+The code is an implementation of the specifications, not the source of requirements.
+
+---
+
+# Technology Stack
 
 ## Frontend
 
@@ -41,7 +41,7 @@ Draft v0.1
 * TypeScript
 * Reveal.js
 
-## Качество кода
+## Code Quality
 
 * ESLint
 * Vitest
@@ -49,164 +49,164 @@ Draft v0.1
 
 ---
 
-# Рендеринг
+# Rendering
 
-Тип проекта:
+Project type:
 
 ```text
 Static Site Generation (SSG)
 ```
 
-Сборка:
+Build:
 
 ```bash
 npm run generate
 ```
 
-Результат:
+Output:
 
 ```text
 .output/public
 ```
 
-Production не использует Node.js runtime.
+Production does not use a Node.js runtime.
 
 ---
 
-# Язык интерфейса
+# Interface Language
 
-Пользовательский текст сайта должен быть на русском языке.
+User-facing site text must be in Russian.
 
-Поддержка мультиязычности на текущем этапе не планируется.
+Multi-language support is not planned at this stage.
 
-Необходимо избегать внедрения i18n-инфраструктуры до появления отдельной спецификации мультиязычности.
+Introducing i18n infrastructure must be avoided until a dedicated multi-language specification exists.
 
 ---
 
-# Разработка
+# Development
 
-Основная среда разработки:
+Primary development environment:
 
 ```text
 Docker
 ```
 
-Разработка проекта по умолчанию ведётся в Docker.
+By default, project development is done in Docker.
 
-Все базовые сценарии разработки и проверки должны быть доступны через Docker:
+All basic development and verification workflows must be available through Docker:
 
-* запуск dev-сервера;
-* проверка типов;
-* линтинг;
-* unit-тесты;
-* генерация статической сборки.
+* running the dev server;
+* type checking;
+* linting;
+* unit tests;
+* generating the static build.
 
-Локальная разработка без Docker является дополнительным поддерживаемым режимом, но не основным.
-
----
-
-# Маршруты
-
-Детальная спецификация маршрутов вынесена в [routing.md](./routing.md).
+Local development without Docker is an additional supported mode, but not the primary one.
 
 ---
 
-# Проекты
+# Routes
 
-Детальная спецификация модели проекта вынесена в [projects.md](./projects.md).
+The detailed routing specification is separated into [routing.md](./routing.md).
 
 ---
 
-# Страницы проектов
+# Projects
 
-Детальная спецификация организации проектных страниц вынесена в [architecture.md](./architecture.md).
+The detailed project model specification is separated into [projects.md](./projects.md).
+
+---
+
+# Project Pages
+
+The detailed specification for organizing project pages is separated into [architecture.md](./architecture.md).
 
 ---
 
 # Reveal.js
 
-Для презентаций используется Reveal.js.
+Reveal.js is used for presentations.
 
-Презентации могут содержать:
+Presentations may contain:
 
-* анимации;
-* пошаговое раскрытие контента;
-* интерактивные элементы;
-* графики;
-* визуализации.
+* animations;
+* step-by-step content reveal;
+* interactive elements;
+* charts;
+* visualizations.
 
-Презентация является частью страницы проекта и встраивается как отдельный компонент.
+A presentation is part of a project page and is embedded as a separate component.
 
-Способ интеграции с Nuxt определяется в процессе реализации.
+The method of integration with Nuxt is determined during implementation.
 
 ---
 
 # Demo API
 
-Детальная спецификация demo API вынесена в [demo-api.md](./demo-api.md).
+The detailed demo API specification is separated into [demo-api.md](./demo-api.md).
 
 ---
 
-# Конфигурация окружения
+# Environment Configuration
 
-Обязательные публичные переменные окружения зафиксированы в [demo-api.md](./demo-api.md).
+The required public environment variables are fixed in [demo-api.md](./demo-api.md).
 
 ---
 
-# Архитектура проекта
+# Project Architecture
 
-Детальная архитектурная спецификация вынесена в [architecture.md](./architecture.md).
+The detailed architecture specification is separated into [architecture.md](./architecture.md).
 
 ---
 
 # Docker
 
-Детальные требования к Docker и CI/CD вынесены в [ci-cd.md](./ci-cd.md).
+Detailed Docker and CI/CD requirements are separated into [ci-cd.md](./ci-cd.md).
 
 ---
 
 # CI/CD
 
-Публикация будет выполняться через GitHub Actions.
+Publishing will be performed through GitHub Actions.
 
-На текущем этапе `deploy.yml` должен оставаться шаблоном-заглушкой без реального деплоя.
-
----
-
-# Проверка кода
-
-Детальная спецификация проверок вынесена в [testing.md](./testing.md).
+At this stage, `deploy.yml` must remain a placeholder template with no real deployment.
 
 ---
 
-# Команды проекта
+# Code Verification
 
-Планируемый набор команд зафиксирован в [testing.md](./testing.md).
+The detailed verification specification is separated into [testing.md](./testing.md).
+
+---
+
+# Project Commands
+
+The planned set of commands is fixed in [testing.md](./testing.md).
 
 ---
 
 # README
 
-В проекте должен присутствовать README.md.
+The project must contain a README.md.
 
-README должен содержать:
+The README must contain:
 
-* описание проекта;
-* требования к окружению;
-* локальный запуск;
-* запуск через Docker;
-* список команд;
-* описание переменных окружения;
-* сборку проекта;
-* обзор структуры проекта.
+* a project description;
+* environment requirements;
+* local startup;
+* startup via Docker;
+* a list of commands;
+* a description of environment variables;
+* building the project;
+* an overview of the project structure.
 
 ---
 
 # Agent Support
 
-Проект ориентирован на разработку с использованием AI-агентов.
+The project is oriented toward development using AI agents.
 
-Необходимо создать набор переиспользуемых инструкций:
+A set of reusable instructions must be created:
 
 ```text
 .claude/
@@ -221,17 +221,17 @@ README должен содержать:
     └── git-workflow.md
 ```
 
-Назначение:
+Purpose:
 
-* фиксация архитектурных правил;
-* стандартизация реализации;
-* снижение количества ручных инструкций агентам.
+* capturing architectural rules;
+* standardizing implementation;
+* reducing the number of manual instructions given to agents.
 
 ---
 
-# Связь спецификаций
+# Specification Relationships
 
-Планируемая структура:
+Planned structure:
 
 ```text
 specs/
@@ -250,7 +250,7 @@ specs/
 
 # Definition of Done
 
-Definition of Done детализирован в [testing.md](./testing.md).
+The Definition of Done is detailed in [testing.md](./testing.md).
 
 ```
 ```

@@ -1,22 +1,22 @@
 # Testing Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Обязательные проверки
+# Required Checks
 
-Проверки по умолчанию выполняются в Docker.
+Checks are run in Docker by default.
 
-Рекомендуемый способ запуска полного набора проверок:
+Recommended way to run the full set of checks:
 
 ```bash
 docker compose run --rm app npm run check
 ```
 
-Локальные команды ниже должны оставаться доступными как дополнительный режим разработки.
+The local commands below must remain available as an additional development mode.
 
 ## TypeScript
 
@@ -36,10 +36,10 @@ npm run lint
 npm run test:unit
 ```
 
-Покрываются:
+Covered:
 
-* demo-компоненты;
-* компоненты с нетривиальной логикой.
+* demo components;
+* components with non-trivial logic.
 
 ## Static Build
 
@@ -53,13 +53,13 @@ npm run generate
 npm run test:e2e
 ```
 
-На текущем этапе реализация E2E может быть отложена до появления полноценного CI/CD.
+At this stage, the E2E implementation may be deferred until a full CI/CD is in place.
 
 ---
 
-# Команды проекта
+# Project Commands
 
-Планируемый набор команд:
+Planned set of commands:
 
 ```json
 {
@@ -76,14 +76,14 @@ npm run test:e2e
 
 ---
 
-# Критерии качества
+# Quality Criteria
 
-Изменение считается завершённым, если:
+A change is considered complete if:
 
-* обновлены спецификации;
-* реализован код;
-* проходят проверки типов;
-* проходит линтинг;
-* проходят unit-тесты;
-* выполняется статическая сборка;
-* обновлён README при необходимости.
+* the specifications are updated;
+* the code is implemented;
+* type checks pass;
+* linting passes;
+* unit tests pass;
+* the static build succeeds;
+* the README is updated if necessary.

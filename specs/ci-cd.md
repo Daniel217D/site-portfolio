@@ -1,6 +1,6 @@
 # CI/CD Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
@@ -8,38 +8,38 @@ Draft v0.1
 
 # Docker
 
-Проект должен содержать Docker-конфигурацию для разработки.
+The project must contain a Docker configuration for development.
 
-Минимально:
+At minimum:
 
 ```text
 Dockerfile.dev
 docker-compose.yml
 ```
 
-Docker должен поддерживать:
+Docker must support:
 
-* запуск dev-сервера;
-* проверку типов;
-* линтинг;
-* unit-тесты;
-* генерацию статической сборки.
+* running the dev server;
+* type checking;
+* linting;
+* unit tests;
+* generating the static build.
 
-Разработка проекта по умолчанию ведётся через Docker. Локальный запуск без Docker допускается как дополнительный режим, но Docker-сценарий считается основным для подготовки и проверки изменений.
+By default, project development is done through Docker. Running locally without Docker is allowed as an additional mode, but the Docker workflow is considered the primary one for preparing and verifying changes.
 
 ---
 
 # GitHub Actions
 
-Публикация будет выполняться через GitHub Actions.
+Publishing will be performed through GitHub Actions.
 
-На текущем этапе:
+At this stage:
 
-* репозиторий отсутствует;
-* production-сервер отсутствует;
-* настройки публикации не определены.
+* there is no repository;
+* there is no production server;
+* publishing settings are not defined.
 
-Необходимо подготовить базовую структуру:
+A basic structure must be prepared:
 
 ```text
 .github/
@@ -48,17 +48,17 @@ Docker должен поддерживать:
     └── deploy.yml
 ```
 
-`deploy.yml` на текущем этапе является шаблоном-заглушкой без реального деплоя.
+At this stage, `deploy.yml` is a placeholder template with no real deployment.
 
 ---
 
-# Требования к pipeline
+# Pipeline Requirements
 
-`check.yml` должен быть ориентирован на запуск базовых проектных проверок:
+`check.yml` must be oriented toward running the basic project checks:
 
 * typecheck;
 * lint;
 * unit tests;
 * static generate.
 
-Конкретная реализация workflow определяется после появления репозитория.
+The concrete workflow implementation is determined after the repository exists.

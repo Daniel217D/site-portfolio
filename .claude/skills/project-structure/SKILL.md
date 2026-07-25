@@ -1,19 +1,19 @@
 ---
 name: project-structure
-description: Правила размещения новых файлов по FSD-слоям в src/ (app/pages/widgets/features/entities/shared). Использовать при создании файлов и решении, в какой слой поместить код.
+description: Rules for placing new files across FSD layers in src/ (app/pages/widgets/features/entities/shared). Use when creating files and deciding which layer the code belongs in.
 ---
 
 # Project Structure
 
-## Назначение
+## Purpose
 
-Этот skill описывает базовую структуру проекта и правила размещения новых файлов.
+This skill describes the base project structure and the rules for placing new files.
 
-Цель - поддерживать единообразную организацию кода и не размывать FSD-слои по мере роста проекта.
+The goal is to maintain a consistent code organization and avoid blurring the FSD layers as the project grows.
 
-## Базовая структура
+## Base structure
 
-Проект организуется внутри `src/`:
+The project is organized inside `src/`:
 
 ```text
 src/
@@ -25,7 +25,7 @@ src/
 └── shared/
 ```
 
-Предварительная структура проекта:
+Preliminary project structure:
 
 ```text
 src/
@@ -48,28 +48,27 @@ src/
     └── ui/
 ```
 
-## Правила размещения
+## Placement rules
 
-* Новые файлы сначала соотносятся со слоем FSD, а уже потом с технической реализацией Nuxt.
-* Глобальная конфигурация, провайдеры и app-level wiring размещаются в `src/app`.
-* Маршрутные сценарии и page-level композиция размещаются в `src/pages`.
-* Крупные составные блоки интерфейса размещаются в `src/widgets`.
-* Пользовательские действия и прикладная логика размещаются в `src/features`.
-* Бизнес-сущности и их минимальная модель размещаются в `src/entities`.
-* Переиспользуемая инфраструктура и базовый UI размещаются в `src/shared`.
+* New files are first mapped to an FSD layer, and only then to a technical Nuxt implementation.
+* Global configuration, providers, and app-level wiring go in `src/app`.
+* Route scenarios and page-level composition go in `src/pages`.
+* Large composite interface blocks go in `src/widgets`.
+* User actions and applied logic go in `src/features`.
+* Business entities and their minimal model go in `src/entities`.
+* Reusable infrastructure and base UI go in `src/shared`.
 
-## Правила изменений
+## Change rules
 
-* Не добавлять новые top-level каталоги без отдельной необходимости и обновления спецификаций.
-* Не переносить код между слоями без объяснимой причины.
-* Не смешивать page-композицию, feature-логику и shared-утилиты в одном месте.
-* Если структура проекта меняется, сначала обновить спецификацию архитектуры.
+* Do not add new top-level directories without a specific need and a specification update.
+* Do not move code between layers without an explainable reason.
+* Do not mix page composition, feature logic, and shared utilities in one place.
+* If the project structure changes, update the architecture specification first.
 
-## Чеклист перед добавлением файла
+## Checklist before adding a file
 
-1. Определить, это `page`, `widget`, `feature`, `entity` или `shared`.
-2. Проверить, не существует ли уже подходящего места в текущей структуре.
-3. Выбрать имя каталога по смыслу домена, а не по технической детали.
-4. Добавить файл в минимально достаточный слой.
-5. Обновить спецификацию, если изменение влияет на архитектурные правила.
-
+1. Determine whether it is a `page`, `widget`, `feature`, `entity`, or `shared`.
+2. Check whether a suitable place already exists in the current structure.
+3. Choose a directory name by domain meaning, not by a technical detail.
+4. Add the file to the minimally sufficient layer.
+5. Update the specification if the change affects architectural rules.

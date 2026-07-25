@@ -1,17 +1,17 @@
 ---
 name: testing
-description: Обязательные проверки качества и Definition of Done (typecheck, lint, test:unit, generate). Использовать перед завершением задачи и при написании/запуске тестов.
+description: Mandatory quality checks and the Definition of Done (typecheck, lint, test:unit, generate). Use before finishing a task and when writing/running tests.
 ---
 
 # Testing
 
-## Назначение
+## Purpose
 
-Этот skill фиксирует минимальные требования к проверкам и качеству изменений.
+This skill captures the minimal requirements for checks and change quality.
 
-Цель - помогать агенту завершать задачи с проверяемым результатом, а не только с написанным кодом.
+The goal is to help the agent finish tasks with a verifiable result, not just with written code.
 
-## Обязательные команды
+## Mandatory commands
 
 ```bash
 npm run typecheck
@@ -20,52 +20,52 @@ npm run test:unit
 npm run generate
 ```
 
-Общая команда:
+Combined command:
 
 ```bash
 npm run check
 ```
 
-Команда `test:unit` должна запускать Vitest в non-watch режиме.
+The `test:unit` command must run Vitest in non-watch mode.
 
-Также предусмотрено:
+Also provided:
 
 ```bash
 npm run test:e2e
 ```
 
-E2E на текущем этапе может быть отложен до появления полноценного CI/CD.
+E2E may be deferred at the current stage until a full CI/CD is in place.
 
-## Что тестировать в первую очередь
+## What to test first
 
-Обязательно покрывать:
+Mandatory coverage:
 
-* demo-компоненты;
-* компоненты с нетривиальной логикой.
+* demo components;
+* components with non-trivial logic.
 
-В особенности обращать внимание на:
+Pay particular attention to:
 
-* валидацию;
-* переключение состояний;
-* ошибки внешнего API;
-* трансформацию данных;
-* поведение route-level логики, если она перестаёт быть тривиальной.
+* validation;
+* state switching;
+* external API errors;
+* data transformation;
+* the behavior of route-level logic once it is no longer trivial.
 
-## Правила работы
+## Working rules
 
-* Если изменение меняет поведение, обнови спецификацию до реализации.
-* Если логика нетривиальна, не оставляй её без unit-теста.
-* Если проверка не запускалась, это нужно явно сообщить пользователю.
-* Если часть проверок пока невозможна из-за состояния проекта, это тоже нужно явно фиксировать.
+* If a change alters behavior, update the specification before implementation.
+* If the logic is non-trivial, do not leave it without a unit test.
+* If a check was not run, this must be explicitly reported to the user.
+* If some checks are not yet possible due to the state of the project, this must also be explicitly noted.
 
 ## Definition of Done
 
-Изменение считается завершённым, если:
+A change is considered complete if:
 
-* спецификации обновлены;
-* код реализован;
-* typecheck проходит;
-* lint проходит;
-* unit-тесты проходят;
-* статическая сборка выполняется;
-* README обновлён при необходимости.
+* the specifications are updated;
+* the code is implemented;
+* typecheck passes;
+* lint passes;
+* unit tests pass;
+* the static build succeeds;
+* the README is updated if needed.

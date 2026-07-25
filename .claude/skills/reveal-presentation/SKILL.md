@@ -1,50 +1,49 @@
 ---
 name: reveal-presentation
-description: Правила встраивания Reveal.js-презентаций в страницы проектов. Использовать при добавлении или изменении презентационного компонента проекта.
+description: Rules for embedding Reveal.js presentations into project pages. Use when adding or changing a project's presentation component.
 ---
 
 # Reveal Presentation
 
-## Назначение
+## Purpose
 
-Этот skill описывает правила интеграции Reveal.js-презентаций в страницы проектов.
+This skill describes the rules for integrating Reveal.js presentations into project pages.
 
-Цель - сделать презентации единообразными по роли в интерфейсе и не выносить их в отдельный режим без необходимости.
+The goal is to make presentations consistent in their role within the interface and not to move them into a separate mode without need.
 
-## Роль презентации
+## Role of a presentation
 
-* Презентация является частью страницы проекта.
-* Презентация встраивается как отдельный компонент.
-* Презентация не должна требовать отдельного маршрута по умолчанию.
+* A presentation is part of a project page.
+* A presentation is embedded as a separate component.
+* A presentation must not require a separate route by default.
 
-## Допустимое содержимое
+## Allowed content
 
-Reveal.js-презентации могут содержать:
+Reveal.js presentations may contain:
 
-* анимации;
-* пошаговое раскрытие контента;
-* интерактивные элементы;
-* графики;
-* визуализации.
+* animations;
+* step-by-step content reveal;
+* interactive elements;
+* charts;
+* visualizations.
 
-## Архитектурные правила
+## Architectural rules
 
-* Компонент презентации размещается в `widgets/project-presentation` или рядом с проектной страницей, если реализация узкоспецифична.
-* Page-level код только подключает презентацию, а не хранит её внутреннюю логику целиком, если она заметно разрастается.
-* Инициализация Reveal.js должна быть совместима с клиентским рендерингом и не ломать SSG.
+* The presentation component lives in `widgets/project-presentation` or next to the project page if the implementation is highly specific.
+* Page-level code only wires up the presentation and does not hold its entire internal logic once it grows noticeably.
+* Reveal.js initialization must be compatible with client-side rendering and must not break SSG.
 
-## Практические рекомендации
+## Practical recommendations
 
-* Инициализировать Reveal.js только там, где доступен браузерный DOM.
-* Следить, чтобы без JS страница не становилась полностью бесполезной.
-* Отделять контент слайдов от служебной логики инициализации там, где это помогает читаемости.
-* Не смешивать demo API-логику с презентационным компонентом без необходимости.
+* Initialize Reveal.js only where the browser DOM is available.
+* Make sure the page does not become completely useless without JS.
+* Separate slide content from initialization plumbing where it helps readability.
+* Do not mix demo API logic with the presentation component without need.
 
-## Когда обновлять спецификации
+## When to update the specifications
 
-Обновляй спецификации, если:
+Update the specifications if:
 
-* появляется отдельный режим показа презентации;
-* меняется способ встраивания в страницу проекта;
-* появляются обязательные общие правила для всех презентаций.
-
+* a separate presentation display mode appears;
+* the way it is embedded into the project page changes;
+* mandatory shared rules for all presentations appear.

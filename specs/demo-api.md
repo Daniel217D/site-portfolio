@@ -1,56 +1,55 @@
 # Demo API Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Назначение
+# Purpose
 
-Демо каждого проекта взаимодействует с отдельным внешним API.
+Each project's demo interacts with a separate external API.
 
-Под каждый проект допускается полностью уникальная реализация demo-интерфейса.
+A fully unique demo interface implementation is allowed for each project.
 
 ---
 
-# Домен API
+# API Domain
 
-Базовый домен API:
+Base API domain:
 
 ```text
 demo.<site-domain>
 ```
 
-Конкретный production-домен пока не определён.
+The specific production domain is not yet defined.
 
 ---
 
-# Конфигурация окружения
+# Environment Configuration
 
-Обязательные переменные:
+Required variables:
 
 ```env
 NUXT_PUBLIC_DEMO_API_URL=
 NUXT_PUBLIC_DEMO_API_KEY=
 ```
 
-Правила:
+Rules:
 
-* `NUXT_PUBLIC_DEMO_API_URL` доступен на клиенте.
-* `NUXT_PUBLIC_DEMO_API_KEY` является публичным и доступен на клиенте по текущему замыслу.
-* Production Node.js runtime не предполагается, поэтому demo-интеграция проектируется как клиентская.
+* `NUXT_PUBLIC_DEMO_API_URL` is available on the client.
+* `NUXT_PUBLIC_DEMO_API_KEY` is public and available on the client by the current design.
+* A production Node.js runtime is not assumed, so the demo integration is designed as client-side.
 
 ---
 
-# Дальнейшая детализация
+# Further Detailing
 
-OpenAPI-спецификация API будет добавлена позже.
+The API's OpenAPI specification will be added later.
 
-После её появления необходимо создать отдельную спецификацию взаимодействия с API с описанием:
+Once it exists, a separate API interaction specification must be created, describing:
 
-* контрактов запросов и ответов;
-* обработки ошибок;
-* таймаутов и ретраев;
-* ограничений по безопасности и публичному доступу.
-
+* request and response contracts;
+* error handling;
+* timeouts and retries;
+* security and public-access restrictions.

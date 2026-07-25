@@ -1,64 +1,64 @@
 ---
 name: nuxt-page
-description: Как создавать страницы Nuxt совместимо с FSD и SSG (маршруты /, /p, /p/:project_name). Использовать при добавлении или изменении страниц и маршрутов.
+description: How to create Nuxt pages compatibly with FSD and SSG (routes /, /p, /p/:project_name). Use when adding or changing pages and routes.
 ---
 
 # Nuxt Page
 
-## Назначение
+## Purpose
 
-Этот skill описывает, как создавать новые страницы Nuxt в рамках текущего проекта.
+This skill describes how to create new Nuxt pages within the current project.
 
-Цель - делать страницы предсказуемыми по структуре и совместимыми с FSD и SSG.
+The goal is to make pages structurally predictable and compatible with FSD and SSG.
 
-## Маршруты проекта
+## Project routes
 
-Поддерживаются маршруты:
+The following routes are supported:
 
 ```text
-/                главная страница
-/p               каталог проектов
-/p/:project_name страница проекта
+/                home page
+/p               project catalog
+/p/:project_name project page
 ```
 
-`project_name` является основным идентификатором проекта в URL.
+`project_name` is the primary project identifier in the URL.
 
-## Правила страницы
+## Page rules
 
-* Страница должна решать route-level задачу, а не хранить всю логику в одном файле.
-* Пользовательский текст страницы должен быть на русском языке.
-* Не добавлять мультиязычность или i18n-инфраструктуру без отдельной спецификации.
-* Простое текстовое описание проекта допускается размещать прямо в шаблоне страницы.
-* Презентация подключается как отдельный встраиваемый компонент.
-* Demo подключается как отдельный UI-блок или widget/feature-композиция.
-* Страница проекта должна искать проект по `project_name`.
+* A page should solve a route-level task, not hold all the logic in one file.
+* User-facing page text must be in Russian.
+* Do not add multilingual support or i18n infrastructure without a dedicated specification.
+* A simple text description of a project may be placed directly in the page template.
+* A presentation is included as a separate embeddable component.
+* A demo is included as a separate UI block or a widget/feature composition.
+* The project page must look up the project by `project_name`.
 
-## Что держать в странице
+## What to keep in a page
 
-Подходит для страницы:
+Appropriate for a page:
 
-* сборка layout и основных секций;
-* связывание route params с доменными данными;
-* подключение виджетов проекта;
-* page-level SEO и метаданные.
+* assembling the layout and main sections;
+* binding route params to domain data;
+* connecting the project's widgets;
+* page-level SEO and metadata.
 
-Не подходит для страницы:
+Not appropriate for a page:
 
-* низкоуровневые API-запросы;
-* переиспользуемые UI-элементы;
-* сложная интерактивная логика demo;
-* инфраструктурные утилиты.
+* low-level API requests;
+* reusable UI elements;
+* complex interactive demo logic;
+* infrastructure utilities.
 
-## SSG-ограничения
+## SSG constraints
 
-* Решение должно быть совместимо со статической генерацией.
-* Нельзя полагаться на обязательный production Node.js runtime.
-* Клиентская интерактивность должна деградировать предсказуемо, если внешний API недоступен.
+* The solution must be compatible with static generation.
+* You cannot rely on a mandatory production Node.js runtime.
+* Client-side interactivity must degrade predictably if the external API is unavailable.
 
-## Чеклист новой страницы
+## New page checklist
 
-1. Обновить спецификацию, если меняется маршрут или поведение страницы.
-2. Выбрать место страницы в `src/pages`.
-3. Подключить данные проекта через `project_name`.
-4. Вынести презентацию и demo в отдельные компоненты, если они не тривиальны.
-5. Проверить, что структура страницы не нарушает FSD-границы.
+1. Update the specification if a route or page behavior changes.
+2. Choose the page's location in `src/pages`.
+3. Connect the project data via `project_name`.
+4. Move the presentation and demo into separate components if they are non-trivial.
+5. Verify that the page structure does not break FSD boundaries.

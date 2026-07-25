@@ -1,72 +1,71 @@
 ---
 name: fsd-rules
-description: Рабочие правила Feature-Sliced Design — зоны ответственности слоёв и решения о размещении кода. Использовать при архитектурных решениях по widgets/features/entities/shared.
+description: Working rules for Feature-Sliced Design — layer responsibilities and code placement decisions. Use when making architectural decisions about widgets/features/entities/shared.
 ---
 
 # FSD Rules
 
-## Назначение
+## Purpose
 
-Этот skill фиксирует рабочие правила использования FSD в проекте.
+This skill captures the working rules for using FSD in the project.
 
-Цель - помогать агенту принимать одинаковые архитектурные решения при добавлении новых страниц, виджетов и интеграций.
+The goal is to help the agent make consistent architectural decisions when adding new pages, widgets, and integrations.
 
-## Основной принцип
+## Core principle
 
-Архитектура Nuxt адаптируется под FSD-подход, а не наоборот.
+The Nuxt architecture adapts to the FSD approach, not the other way around.
 
-Это означает:
+This means:
 
-* сначала определяется слой ответственности;
-* затем выбирается способ интеграции с Nuxt;
-* framework-ограничения не должны размывать границы доменных слоёв без причины.
+* first determine the layer of responsibility;
+* then choose how to integrate with Nuxt;
+* framework constraints must not blur the boundaries of domain layers without reason.
 
-## Слои
+## Layers
 
 `pages`
 
-* собирает страницу из виджетов и сущностей;
-* не должен хранить низкоуровневые API-утилиты;
-* содержит route-level композицию.
+* assembles a page from widgets and entities;
+* must not hold low-level API utilities;
+* contains route-level composition.
 
 `widgets`
 
-* содержит крупные интерфейсные блоки;
-* может собирать несколько features и entities;
-* не должен превращаться в склад случайных компонентов.
+* contains large interface blocks;
+* may compose several features and entities;
+* must not become a dumping ground for random components.
 
 `features`
 
-* содержит пользовательские сценарии и прикладную интерактивность;
-* изолирует логику взаимодействия с demo API;
-* должен иметь чёткую функциональную границу.
+* contains user scenarios and applied interactivity;
+* isolates the logic of interacting with the demo API;
+* must have a clear functional boundary.
 
 `entities`
 
-* описывает сущности предметной области;
-* в текущем проекте прежде всего это `project`;
-* не должен зависеть от page-level композиции.
+* describes domain entities;
+* in the current project this is primarily `project`;
+* must not depend on page-level composition.
 
 `shared`
 
-* содержит переиспользуемые API-клиенты, конфиг, утилиты и базовый UI;
-* не должен знать о конкретных страницах проекта;
-* используется как инфраструктурный фундамент.
+* contains reusable API clients, config, utilities, and base UI;
+* must not know about specific project pages;
+* serves as the infrastructure foundation.
 
-## Практические правила
+## Practical rules
 
-* Не поднимать код выше по слоям "на всякий случай".
-* Не опускать доменную логику в `shared`, если она относится к конкретной фиче.
-* Если компонент нужен только одной странице, не делать его глобальным заранее.
-* Если логика demo уникальна для проекта, держать её рядом с соответствующей feature/widget-композицией.
-* Если появляются повторяющиеся паттерны, выносить их после второго-третьего подтверждённого использования.
+* Do not push code up into higher layers "just in case".
+* Do not drop domain logic into `shared` if it belongs to a specific feature.
+* If a component is needed by only one page, do not make it global ahead of time.
+* If the demo logic is unique to a project, keep it next to the corresponding feature/widget composition.
+* If recurring patterns appear, extract them after the second or third confirmed use.
 
-## Когда обновлять спецификацию
+## When to update the specification
 
-Обновляй `specs/architecture.md`, если:
+Update `specs/architecture.md` if:
 
-* появляется новый слой или обязательный подслой;
-* меняется правило размещения кода;
-* добавляется новый устойчивый архитектурный паттерн;
-* меняются границы между `widgets`, `features`, `entities`, `shared`.
-
+* a new layer or a mandatory sub-layer appears;
+* a code placement rule changes;
+* a new stable architectural pattern is added;
+* the boundaries between `widgets`, `features`, `entities`, and `shared` change.

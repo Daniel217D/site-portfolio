@@ -1,36 +1,36 @@
 ---
 name: ci-cd
-description: Конвенции Docker и GitHub Actions проекта. Использовать при изменении Dockerfile.dev, docker-compose или .github/workflows.
+description: Project conventions for Docker and GitHub Actions. Use when changing Dockerfile.dev, docker-compose, or .github/workflows.
 ---
 
 # CI/CD
 
-## Назначение
+## Purpose
 
-Этот skill описывает минимальные правила для Docker и CI/CD-инфраструктуры проекта.
+This skill describes the minimal rules for the project's Docker and CI/CD infrastructure.
 
-Цель - не усложнять pipeline раньше времени, но сразу держать структуру совместимой с дальнейшей автоматизацией.
+The goal is not to overcomplicate the pipeline prematurely, but to keep the structure compatible with future automation from the start.
 
 ## Docker
 
-Минимально проект должен содержать:
+At a minimum, the project must contain:
 
 ```text
 Dockerfile.dev
 docker-compose.yml
 ```
 
-Docker-конфигурация должна поддерживать:
+The Docker configuration must support:
 
-* запуск dev-сервера;
-* проверку типов;
-* линтинг;
-* unit-тесты;
-* генерацию статической сборки.
+* running the dev server;
+* type checking;
+* linting;
+* unit tests;
+* generating a static build.
 
 ## GitHub Actions
 
-Ожидаемая структура:
+Expected structure:
 
 ```text
 .github/
@@ -39,34 +39,33 @@ Docker-конфигурация должна поддерживать:
     └── deploy.yml
 ```
 
-Правила:
+Rules:
 
-* `check.yml` запускает базовые проектные проверки;
-* `deploy.yml` на текущем этапе является шаблоном-заглушкой;
-* реальный production deploy пока не настраивается.
+* `check.yml` runs the basic project checks;
+* `deploy.yml` is a placeholder template at the current stage;
+* a real production deploy is not yet configured.
 
-## Требования к `check.yml`
+## Requirements for `check.yml`
 
-Workflow должен быть ориентирован на запуск:
+The workflow should be oriented around running:
 
 * `npm run typecheck`
 * `npm run lint`
 * `npm run test:unit`
 * `npm run generate`
 
-## Практические ограничения
+## Practical constraints
 
-* Не проектировать CI вокруг обязательного production Node.js runtime.
-* Не добавлять преждевременную сложность в deploy workflow до появления реальной инфраструктуры.
-* Если меняется набор обязательных проверок, сначала обновить спецификацию `specs/testing.md` и при необходимости `specs/ci-cd.md`.
+* Do not design CI around a mandatory production Node.js runtime.
+* Do not add premature complexity to the deploy workflow before real infrastructure exists.
+* If the set of required checks changes, first update the `specs/testing.md` specification and, if necessary, `specs/ci-cd.md`.
 
-## Когда использовать skill
+## When to use this skill
 
-Используй этот skill, когда задача касается:
+Use this skill when the task involves:
 
-* Docker-конфигурации для разработки;
+* Docker configuration for development;
 * GitHub Actions;
-* автоматизации проверок;
-* подготовки шаблонного deploy pipeline;
-* согласования локальных команд и CI-процесса.
-
+* automating checks;
+* preparing a placeholder deploy pipeline;
+* aligning local commands with the CI process.

@@ -1,44 +1,44 @@
 ---
 name: git-workflow
-description: Правила веток, коммитов и PR проекта. Использовать при создании веток, коммитов или открытии pull request.
+description: Project rules for branches, commits, and PRs. Use when creating branches, committing, or opening a pull request.
 ---
 
 # Git Workflow
 
-## Назначение
+## Purpose
 
-Этот документ описывает правила работы с Git для проекта.
+This document describes the Git workflow rules for the project.
 
-Цель - сделать изменения понятными, проверяемыми и удобными для работы с AI-агентами.
+The goal is to make changes clear, reviewable, and convenient to work with alongside AI agents.
 
-## Основные правила
+## Core rules
 
-* Не работать напрямую в `main`.
-* Каждая задача выполняется в отдельной ветке.
-* Один PR должен решать одну логическую задачу.
-* Перед коммитом должны проходить проверки проекта.
-* Коммиты должны быть осмысленными и небольшими.
-* Агент не должен смешивать несвязанные изменения.
+* Do not work directly on `main`.
+* Each task is done on a separate branch.
+* One PR should solve one logical task.
+* Project checks must pass before committing.
+* Commits should be meaningful and small.
+* The agent must not mix unrelated changes.
 
-## Ветки
+## Branches
 
-Базовая ветка проекта:
+The project's base branch:
 
 ```text
 main
 ```
 
-Перед созданием рабочей ветки необходимо перейти на актуальную `main`.
+Before creating a working branch, switch to an up-to-date `main`.
 
-Рабочие ветки создаются от `main`, если пользователь явно не указал другую базовую ветку.
+Working branches are created from `main`, unless the user explicitly specifies a different base branch.
 
-Формат веток:
+Branch format:
 
 ```text
 <type>/<short-description>
 ```
 
-Примеры:
+Examples:
 
 ```text
 feature/project-pages
@@ -50,26 +50,26 @@ docs/update-specs
 test/demo-components
 ```
 
-Допустимые типы:
+Allowed types:
 
 ```text
-feature  новая функциональность
-fix      исправление ошибки
-docs     документация или спецификации
-test     тесты
-chore    инфраструктура, зависимости, настройки
-refactor изменение структуры без изменения поведения
+feature  new functionality
+fix      bug fix
+docs     documentation or specifications
+test     tests
+chore    infrastructure, dependencies, settings
+refactor structural change without behavior change
 ```
 
-## Коммиты
+## Commits
 
-Формат коммитов:
+Commit format:
 
 ```text
 <type>: <short summary>
 ```
 
-Примеры:
+Examples:
 
 ```text
 docs: add initial project specification
@@ -80,18 +80,18 @@ test: add demo form unit tests
 chore: add docker development setup
 ```
 
-## Правила коммитов
+## Commit rules
 
-Коммит должен быть атомарным.
+A commit must be atomic.
 
-Хороший коммит:
+A good commit:
 
-* описывает одно изменение;
-* не содержит случайных правок;
-* не смешивает код, форматирование и документацию без причины;
-* может быть объяснён одной фразой.
+* describes one change;
+* contains no incidental edits;
+* does not mix code, formatting, and documentation without reason;
+* can be explained in a single phrase.
 
-Плохие коммиты:
+Bad commits:
 
 ```text
 update
@@ -101,21 +101,21 @@ changes
 final
 ```
 
-## Spec-Driven правило
+## Spec-Driven rule
 
-Если изменение затрагивает поведение проекта, архитектуру, маршруты, API, тесты или CI/CD, сначала обновляется соответствующая спецификация.
+If a change affects project behavior, architecture, routes, API, tests, or CI/CD, the corresponding specification is updated first.
 
-Порядок работы:
+Order of work:
 
-1. Обновить спецификацию.
-2. Реализовать код.
-3. Добавить или обновить тесты.
-4. Запустить проверки.
-5. Сделать коммит.
+1. Update the specification.
+2. Implement the code.
+3. Add or update tests.
+4. Run the checks.
+5. Make the commit.
 
-## Проверки перед коммитом
+## Checks before committing
 
-Перед коммитом необходимо выполнить:
+Before committing, run:
 
 ```bash
 npm run typecheck
@@ -124,7 +124,7 @@ npm run test:unit
 npm run generate
 ```
 
-Можно использовать общую команду:
+You can use the combined command:
 
 ```bash
 npm run check
@@ -132,15 +132,15 @@ npm run check
 
 ## Pull Request
 
-PR должен содержать:
+A PR must contain:
 
-* краткое описание задачи;
-* список основных изменений;
-* список обновлённых спецификаций;
-* результат проверок;
-* известные ограничения, если есть.
+* a short description of the task;
+* a list of the main changes;
+* a list of updated specifications;
+* the result of the checks;
+* known limitations, if any.
 
-Шаблон:
+Template:
 
 ```md
 ## Summary
@@ -163,34 +163,34 @@ PR должен содержать:
 -
 ```
 
-## Правила для AI-агентов
+## Rules for AI agents
 
-AI-агент должен:
+An AI agent must:
 
-* проверить текущую ветку перед началом работы;
-* не работать в `main`, если это не разрешено явно;
-* создать ветку под задачу;
-* не переписывать несвязанные файлы;
-* не делать массовое форматирование без отдельной задачи;
-* не коммитить секреты, `.env`, ключи и токены;
-* обновлять спецификации до реализации;
-* писать понятные сообщения коммитов;
-* показывать пользователю итоговый diff или краткое summary изменений.
+* check the current branch before starting work;
+* not work on `main` unless explicitly allowed;
+* create a branch for the task;
+* not rewrite unrelated files;
+* not do mass formatting without a dedicated task;
+* not commit secrets, `.env`, keys, or tokens;
+* update specifications before implementation;
+* write clear commit messages;
+* show the user the final diff or a short summary of the changes.
 
-AI-агент не должен:
+An AI agent must not:
 
-* выполнять `git push --force` без явного разрешения;
-* удалять ветки без разрешения;
-* менять историю Git без разрешения;
-* коммитить временные файлы;
-* коммитить `.env`;
-* объединять несколько независимых задач в один коммит.
+* run `git push --force` without explicit permission;
+* delete branches without permission;
+* rewrite Git history without permission;
+* commit temporary files;
+* commit `.env`;
+* combine several independent tasks into one commit.
 
-## Работа с секретами
+## Working with secrets
 
-Файлы с секретами не коммитятся.
+Files with secrets are not committed.
 
-Запрещено коммитить:
+It is forbidden to commit:
 
 ```text
 .env
@@ -198,13 +198,13 @@ AI-агент не должен:
 .env.*.local
 ```
 
-Для примера используется:
+An example file is used instead:
 
 ```text
 .env.example
 ```
 
-## Рекомендуемый порядок работы агента
+## Recommended agent workflow
 
 ```bash
 git status
@@ -223,14 +223,14 @@ git add <files>
 git commit -m "feature: short description"
 ```
 
-## Definition of Done для Git
+## Definition of Done for Git
 
-Задача готова, если:
+A task is done if:
 
-* изменения находятся в отдельной ветке;
-* коммиты атомарные;
-* спецификации обновлены;
-* проверки проходят;
-* нет случайных файлов в diff;
-* нет секретов;
-* PR можно понять без просмотра всей истории переписки.
+* the changes are on a separate branch;
+* the commits are atomic;
+* the specifications are updated;
+* the checks pass;
+* there are no stray files in the diff;
+* there are no secrets;
+* the PR can be understood without reading the whole conversation history.

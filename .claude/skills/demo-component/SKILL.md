@@ -1,66 +1,65 @@
 ---
 name: demo-component
-description: Правила создания интерактивных demo-компонентов, вызывающих внешние ML API с статического фронтенда. Использовать при работе с demo-виджетами, NUXT_PUBLIC_DEMO_API_*, состояниями загрузки/ошибки.
+description: Rules for building interactive demo components that call external ML APIs from a static frontend. Use when working with demo widgets, NUXT_PUBLIC_DEMO_API_*, or loading/error states.
 ---
 
 # Demo Component
 
-## Назначение
+## Purpose
 
-Этот skill описывает правила создания demo-компонентов для интеграции с внешними ML API.
+This skill describes the rules for building demo components that integrate with external ML APIs.
 
-Цель - сделать интерактивные демо изолированными, проверяемыми и безопасными для статического фронтенда.
+The goal is to make interactive demos isolated, testable, and safe for a static frontend.
 
-## Базовые правила
+## Base rules
 
-* Каждое demo может иметь полностью уникальную реализацию под конкретный проект.
-* Demo работает с внешним API на клиенте.
-* Production Node.js runtime не предполагается.
-* Публичные переменные окружения допускаются по текущему замыслу.
+* Each demo may have a fully unique implementation tailored to a specific project.
+* A demo works with an external API on the client.
+* A production Node.js runtime is not assumed.
+* Public environment variables are allowed by the current design.
 
-## Переменные окружения
+## Environment variables
 
-Используются:
+The following are used:
 
 ```env
 NUXT_PUBLIC_DEMO_API_URL=
 NUXT_PUBLIC_DEMO_API_KEY=
 ```
 
-Правила:
+Rules:
 
-* ключ считается публичным и не должен трактоваться как секретный backend credential;
-* URL и key должны читаться через публичную конфигурацию Nuxt;
-* не хардкодить endpoint и ключ в компоненте.
+* the key is considered public and must not be treated as a secret backend credential;
+* the URL and key must be read through Nuxt's public configuration;
+* do not hardcode the endpoint and key in the component.
 
-## Архитектурные правила
+## Architectural rules
 
-* UI demo размещается в `widgets/project-demo` или в проектно-специфичной композиции рядом.
-* Логику запроса выносить в `features/demo-api-request` и/или `shared/api`, если она становится переиспользуемой.
-* Компонент должен отделять форму, состояние запроса и отображение результата.
-* Ошибки API должны быть показаны пользователю в контролируемом виде.
+* The demo UI lives in `widgets/project-demo` or in a project-specific composition alongside it.
+* Move the request logic into `features/demo-api-request` and/or `shared/api` if it becomes reusable.
+* The component must separate the form, the request state, and the result display.
+* API errors must be shown to the user in a controlled way.
 
-## Минимальный сценарий demo
+## Minimal demo scenario
 
-1. Пользователь вводит данные.
-2. Компонент валидирует минимальные условия отправки.
-3. Выполняется клиентский запрос к внешнему API.
-4. Показывается состояние загрузки.
-5. Показывается результат или ошибка.
+1. The user enters data.
+2. The component validates the minimal conditions for submission.
+3. A client-side request to the external API is performed.
+4. A loading state is shown.
+5. The result or an error is shown.
 
-## Тестирование
+## Testing
 
-Для demo-компонентов обязательны unit-тесты, если в них есть нетривиальная логика:
+Unit tests are required for demo components whenever they contain non-trivial logic:
 
-* валидация ввода;
-* обработка ошибок;
-* трансформация ответа;
-* переключение состояний загрузки и результата.
+* input validation;
+* error handling;
+* response transformation;
+* switching between loading and result states.
 
-## Нельзя
+## Do not
 
-* коммитить реальные секреты в `.env`;
-* смешивать UI формы и низкоуровневый HTTP-клиент в большой монолитный файл;
-* завязывать demo на недоступный в production серверный runtime;
-* использовать непроверяемую магию без явного состояния ошибок и загрузки.
-
+* commit real secrets to `.env`;
+* mix the form UI and the low-level HTTP client into one large monolithic file;
+* tie a demo to a server runtime that is unavailable in production;
+* rely on untestable magic without explicit error and loading states.
