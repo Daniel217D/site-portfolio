@@ -1,50 +1,19 @@
 <script setup lang="ts">
 import type { Project } from '~/entities/project'
-import type { DemoRequestState } from '~/features/demo-api-request/model/types'
-import { useDemoApiConfig } from '~/shared/config/demoApi'
+import { useIrisDemo } from '~/features/demo-api-request'
 
 defineProps<{
   project: Project
 }>()
 
-const input = ref('')
-const state = reactive<DemoRequestState>({
-  status: 'idle',
-  result: '',
-  error: ''
-})
-const demoApi = useDemoApiConfig()
-const canSubmit = computed(() => input.value.trim().length > 0 && state.status !== 'loading')
+const fields = [
+  { key: 'sepal_length', label: 'Длина чашелистика (см)', placeholder: '5.1' },
+  { key: 'sepal_width', label: 'Ширина чашелистика (см)', placeholder: '3.5' },
+  { key: 'petal_length', label: 'Длина лепестка (см)', placeholder: '1.4' },
+  { key: 'petal_width', label: 'Ширина лепестка (см)', placeholder: '0.2' }
+] as const
 
-async function submitDemo() {
-  if (!canSubmit.value) {
-    return
-  }
-
-  state.status = 'loading'
-  state.result = ''
-  state.error = ''
-
-  try {
-    if (!demoApi.url) {
-      throw new Error('URL demo API пока не настроен.')
-    }
-
-    const response = await $fetch<{ result?: string }>(demoApi.url, {
-      method: 'POST',
-      headers: demoApi.key ? { Authorization: `Bearer ${demoApi.key}` } : undefined,
-      body: {
-        text: input.value
-      }
-    })
-
-    state.result = response.result || 'Demo API вернул пустой результат.'
-    state.status = 'success'
-  } catch (error) {
-    state.error = error instanceof Error ? error.message : 'Не удалось выполнить demo-запрос.'
-    state.status = 'error'
-  }
-}
+const { form, state, canSubmit, submit } = useIrisDemo()
 </script>
 
 <template>
@@ -53,27 +22,35 @@ async function submitDemo() {
       <p class="eyebrow">
         Демо
       </p>
-      <h2>Проверь demo-сценарий</h2>
+      <h2>Классификатор ирисов</h2>
       <p>
-        Альфа-демо использует публичную runtime-конфигурацию и будет готово к подключению, когда внешний адрес API станет доступен.
+        Введите четыре признака цветка — демо отправит их во внешний ML API и покажет предсказанный вид ириса.
       </p>
     </div>
 
-    <form class="demo-form" @submit.prevent="submitDemo">
-      <label for="demo-input">Текст для анализа</label>
-      <textarea
-        id="demo-input"
-        v-model="input"
-        rows="4"
-        placeholder="Введите короткую фразу для демо-запроса"
-      />
+    <form class="demo-form" @submit.prevent="submit">
+      <div class="demo-grid">
+        <div v-for="field in fields" :key="field.key" class="demo-field">
+          <label :for="`iris-${field.key}`">{{ field.label }}</label>
+          <input
+            :id="`iris-${field.key}`"
+            v-model="form[field.key]"
+            type="number"
+            step="0.1"
+            min="0"
+            inputmode="decimal"
+            :placeholder="field.placeholder"
+          >
+        </div>
+      </div>
+
       <button type="submit" :disabled="!canSubmit">
-        {{ state.status === 'loading' ? 'Выполняется...' : 'Запустить демо' }}
+        {{ state.status === 'loading' ? 'Определяем...' : 'Определить вид' }}
       </button>
     </form>
 
     <p v-if="state.status === 'success'" class="demo-result">
-      {{ state.result }}
+      Предсказанный вид: <strong>{{ state.species }}</strong>
     </p>
     <p v-if="state.status === 'error'" class="demo-error">
       {{ state.error }}
@@ -103,16 +80,26 @@ p {
 
 .demo-form {
   display: grid;
-  gap: 10px;
+  gap: 14px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.demo-field {
+  display: grid;
+  gap: 6px;
 }
 
 label {
   font-weight: 700;
 }
 
-textarea {
+input {
   width: 100%;
-  resize: vertical;
   border: 1px solid var(--color-line);
   border-radius: 6px;
   padding: 12px;

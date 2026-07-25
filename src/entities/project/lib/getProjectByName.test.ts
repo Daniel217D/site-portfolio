@@ -4,7 +4,7 @@ import { getProjectByName } from './getProjectByName'
 
 describe('getProjectByName', () => {
   it('возвращает проект по project_name', () => {
-    expect(getProjectByName('sentiment-analysis')?.title).toBe('Анализ тональности')
+    expect(getProjectByName('iris')?.title).toBe('Классификация ирисов')
   })
 
   it('возвращает undefined для неизвестного project_name', () => {
