@@ -1,69 +1,68 @@
 # AGENTS
 
-Этот файл задаёт базовую точку входа для агента в проект.
+This file defines the base entry point for an agent working on the project.
 
-## Общий принцип
+## General principle
 
-Перед реализацией агент сначала определяет тип задачи, затем сверяется с соответствующими спецификациями в `specs/` и рабочими инструкциями в `.codex/skills/`.
+Before implementing, the agent first identifies the task type, then checks the relevant specifications in `specs/` and the applied working instructions in `.claude/skills/`.
 
-Спецификации являются источником требований.
+Specifications are the source of requirements.
 
-Skills являются источником прикладных правил выполнения.
+Skills are the source of applied execution rules.
 
-## Откуда брать требования
+## Where to get requirements
 
-Для общего контекста проекта:
+For general project context:
 
 * `specs/_project.md`
 * `specs/project.md`
 
-Для архитектуры и структуры:
+For architecture and structure:
 
 * `specs/architecture.md`
-* `.codex/skills/project-structure.md`
-* `.codex/skills/fsd-rules.md`
+* `.claude/skills/project-structure/SKILL.md`
+* `.claude/skills/fsd-rules/SKILL.md`
 
-Для маршрутов и страниц:
+For routes and pages:
 
 * `specs/routing.md`
 * `specs/projects.md`
-* `.codex/skills/nuxt-page.md`
+* `.claude/skills/nuxt-page/SKILL.md`
 
-Для demo-интеграций:
+For demo integrations:
 
 * `specs/demo-api.md`
-* `.codex/skills/demo-component.md`
+* `.claude/skills/demo-component/SKILL.md`
 
-Для презентаций:
+For presentations:
 
 * `specs/architecture.md`
-* `.codex/skills/reveal-presentation.md`
+* `.claude/skills/reveal-presentation/SKILL.md`
 
-Для проверок качества:
+For quality checks:
 
 * `specs/testing.md`
-* `.codex/skills/testing.md`
+* `.claude/skills/testing/SKILL.md`
 
-Для Docker и CI/CD:
+For Docker and CI/CD:
 
 * `specs/ci-cd.md`
-* `.codex/skills/ci-cd.md`
+* `.claude/skills/ci-cd/SKILL.md`
 
-Для работы с Git:
+For working with Git:
 
 * `specs/git-workflow.md`
-* `.codex/skills/git-workflow.md`
+* `.claude/skills/git-workflow/SKILL.md`
 
-## Порядок работы агента
+## Agent workflow
 
-1. Определить, какие спецификации относятся к задаче.
-2. Определить, какие skills задают правила реализации.
-3. При изменении поведения сначала обновить нужную спецификацию.
-4. Затем выполнять реализацию, тесты и Git-действия по соответствующим skills.
+1. Determine which specifications apply to the task.
+2. Determine which skills define the implementation rules.
+3. When changing behavior, first update the relevant specification.
+4. Then carry out implementation, tests, and Git actions according to the relevant skills.
 
-## Если задача затрагивает несколько областей
+## When a task spans multiple areas
 
-Агент должен использовать все релевантные спецификации и skills вместе, не ограничиваясь одним файлом.
+The agent should use all relevant specifications and skills together, not limit itself to a single file.
 
-Если между реализацией и спецификацией есть расхождение, приоритет у спецификации.
-
+If there is a discrepancy between the implementation and a specification, the specification takes priority.

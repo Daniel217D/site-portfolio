@@ -1,36 +1,36 @@
 # Project Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Назначение
+# Purpose
 
-Статический сайт-портфолио для демонстрации ML-проектов.
+A static portfolio site for showcasing ML projects.
 
-Сайт содержит:
+The site contains:
 
-* главную страницу;
-* каталог проектов;
-* страницы отдельных проектов;
-* презентации на базе Reveal.js;
-* интерактивные демо для взаимодействия с ML-моделями через внешний API.
-
----
-
-# Подход к разработке
-
-Проект использует Spec-Driven Development.
-
-Перед реализацией функциональности необходимо обновить соответствующую спецификацию.
-
-Код является реализацией спецификаций, а не источником требований.
+* a home page;
+* a project catalog;
+* individual project pages;
+* presentations built on Reveal.js;
+* interactive demos for interacting with ML models through an external API.
 
 ---
 
-# Технологический стек
+# Development Approach
+
+The project uses Spec-Driven Development.
+
+Before implementing functionality, the corresponding specification must be updated.
+
+The code is an implementation of the specifications, not the source of requirements.
+
+---
+
+# Technology Stack
 
 ## Frontend
 
@@ -39,7 +39,7 @@ Draft v0.1
 * TypeScript
 * Reveal.js
 
-## Качество кода
+## Code Quality
 
 * ESLint
 * Vitest
@@ -47,87 +47,87 @@ Draft v0.1
 
 ---
 
-# Рендеринг
+# Rendering
 
-Тип проекта:
+Project type:
 
 ```text
 Static Site Generation (SSG)
 ```
 
-Сборка:
+Build:
 
 ```bash
 npm run generate
 ```
 
-Результат:
+Output:
 
 ```text
 .output/public
 ```
 
-Production не использует Node.js runtime.
+Production does not use a Node.js runtime.
 
 ---
 
-# Язык интерфейса
+# Interface Language
 
-Пользовательский текст сайта должен быть на русском языке.
+User-facing site text must be in Russian.
 
-Поддержка мультиязычности на текущем этапе не планируется.
+Multi-language support is not planned at this stage.
 
-Необходимо избегать внедрения i18n-инфраструктуры до появления отдельной спецификации мультиязычности.
+Introducing i18n infrastructure must be avoided until a dedicated multi-language specification exists.
 
 ---
 
-# Разработка
+# Development
 
-Основная среда разработки:
+Primary development environment:
 
 ```text
 Docker
 ```
 
-Разработка проекта по умолчанию ведётся в Docker.
+By default, project development is done in Docker.
 
-Все базовые сценарии разработки и проверки должны быть доступны через Docker:
+All basic development and verification workflows must be available through Docker:
 
-* запуск dev-сервера;
-* проверка типов;
-* линтинг;
-* unit-тесты;
-* генерация статической сборки.
+* running the dev server;
+* type checking;
+* linting;
+* unit tests;
+* generating the static build.
 
-Локальная разработка без Docker является дополнительным поддерживаемым режимом, но не основным.
+Local development without Docker is an additional supported mode, but not the primary one.
 
 ---
 
 # README
 
-В проекте должен присутствовать README.md.
+The project must contain a README.md.
 
-README должен содержать:
+The README must contain:
 
-* описание проекта;
-* требования к окружению;
-* локальный запуск;
-* запуск через Docker;
-* список команд;
-* описание переменных окружения;
-* сборку проекта;
-* обзор структуры проекта.
+* a project description;
+* environment requirements;
+* local startup;
+* startup via Docker;
+* a list of commands;
+* a description of environment variables;
+* building the project;
+* an overview of the project structure.
 
 ---
 
 # Agent Support
 
-Проект ориентирован на разработку с использованием AI-агентов.
+The project is oriented toward development using AI agents.
 
-Необходимо создать набор переиспользуемых инструкций:
+A set of reusable instructions must be created:
 
 ```text
-.codex/
+.claude/
 └── skills/
     ├── project-structure.md
     ├── fsd-rules.md
@@ -139,17 +139,17 @@ README должен содержать:
     └── git-workflow.md
 ```
 
-Назначение:
+Purpose:
 
-* фиксация архитектурных правил;
-* стандартизация реализации;
-* снижение количества ручных инструкций агентам.
+* capturing architectural rules;
+* standardizing implementation;
+* reducing the number of manual instructions given to agents.
 
 ---
 
-# Связанные спецификации
+# Related Specifications
 
-Детальные требования вынесены в отдельные документы:
+Detailed requirements are separated into individual documents:
 
 * [architecture.md](./architecture.md)
 * [routing.md](./routing.md)

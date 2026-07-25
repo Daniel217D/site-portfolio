@@ -1,14 +1,14 @@
 # Projects Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Модель проекта
+# Project Model
 
-На текущем этапе используется минимальная модель проекта.
+At this stage, a minimal project model is used.
 
 ```ts
 interface Project {
@@ -17,7 +17,7 @@ interface Project {
 }
 ```
 
-Пример:
+Example:
 
 ```ts
 export const projects: Project[] = [
@@ -30,16 +30,16 @@ export const projects: Project[] = [
 
 ---
 
-# Правила описания проектов
+# Project Description Rules
 
-* `project_name` используется в маршрутизации и для поиска проекта.
-* `title` используется для отображения в каталоге и на странице проекта.
-* Пользовательский текст проекта должен быть на русском языке.
-* Простое текстовое описание проекта размещается прямо в шаблоне страницы проекта.
-* Остальное содержимое проекта на текущем этапе также допускается размещать непосредственно в коде страницы проекта.
+* `project_name` is used in routing and for looking up a project.
+* `title` is used for display in the catalog and on the project page.
+* User-facing project text must be in Russian.
+* A simple text description of a project is placed directly in the project page template.
+* At this stage, the rest of a project's content is also allowed to be placed directly in the project page code.
 
 ---
 
-# Расширение модели
+# Model Extension
 
-Текущая модель является минимальной и может быть расширена позднее отдельной спецификацией без нарушения базовой схемы маршрутизации.
+The current model is minimal and may be extended later by a separate specification without breaking the base routing schema.

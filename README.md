@@ -99,4 +99,4 @@ src/
 └── shared/
 ```
 
-The project follows Spec-Driven Development. Requirements live in `specs/`, and agent working instructions live in `.codex/skills/`.
+The project follows Spec-Driven Development. Requirements live in `specs/`, and agent working instructions live in `.claude/skills/`.

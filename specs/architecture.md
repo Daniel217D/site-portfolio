@@ -1,18 +1,18 @@
 # Architecture Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Архитектурный подход
+# Architectural Approach
 
-Используется FSD.
+FSD is used.
 
-Проект организуется внутри каталога `src/`.
+The project is organized inside the `src/` directory.
 
-Структура верхнего уровня:
+Top-level structure:
 
 ```text
 src/
@@ -24,7 +24,7 @@ src/
 └── shared/
 ```
 
-Предварительная структура:
+Preliminary structure:
 
 ```text
 src/
@@ -54,32 +54,31 @@ src/
 
 ---
 
-# Правила организации
+# Organization Rules
 
-* Архитектура Nuxt адаптируется под FSD-подход, а не наоборот.
-* Страницы и UI-композиция строятся через слои `pages`, `widgets`, `features`, `entities`, `shared`.
-* Общие инфраструктурные зависимости размещаются в `shared`.
-* Модель проекта инкапсулируется в `entities/project`.
-* Интеграция с demo API выносится в `features/demo-api-request` и `shared/api`.
+* Nuxt's architecture is adapted to the FSD approach, not the other way around.
+* Pages and UI composition are built through the `pages`, `widgets`, `features`, `entities`, `shared` layers.
+* Shared infrastructure dependencies are placed in `shared`.
+* The project model is encapsulated in `entities/project`.
+* Integration with the demo API is moved into `features/demo-api-request` and `shared/api`.
 
 ---
 
-# Проектные страницы
+# Project Pages
 
-Каждый проект имеет:
+Each project has:
 
-* общий базовый шаблон;
-* индивидуальную реализацию содержимого.
+* a common base template;
+* an individual content implementation.
 
-Полный набор секций пока не определён.
+The full set of sections is not yet defined.
 
-Предполагаемые секции:
+Expected sections:
 
-* презентация;
-* демо;
-* дополнительные материалы.
+* presentation;
+* demo;
+* additional materials.
 
-Простое текстовое описание проекта размещается непосредственно в шаблоне страницы.
+A simple text description of a project is placed directly in the page template.
 
-Презентация реализуется отдельным встраиваемым компонентом внутри страницы проекта.
-
+The presentation is implemented as a separate embeddable component inside the project page.
