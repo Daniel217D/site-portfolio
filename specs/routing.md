@@ -1,23 +1,23 @@
 # Routing Specification
 
-## Статус
+## Status
 
 Draft v0.1
 
 ---
 
-# Маршруты
+# Routes
 
 ```text
-/          Главная страница
-/p         Каталог проектов
-/p/:project_name   Страница проекта
+/          Home page
+/p         Project catalog
+/p/:project_name   Project page
 ```
 
 ---
 
-# Правила маршрутизации
+# Routing Rules
 
-* `project_name` является основным идентификатором проекта в URL.
-* Каждому проекту соответствует отдельная страница по маршруту `/p/:project_name`.
-* Презентация и demo отображаются как части страницы проекта, а не как отдельные маршруты.
+* `project_name` is the primary project identifier in the URL.
+* Each project corresponds to a separate page at the route `/p/:project_name`.
+* The presentation and demo are displayed as parts of the project page, not as separate routes.

@@ -2,8 +2,8 @@
 import { projects } from '~/entities/project'
 
 useSeoMeta({
-  title: 'Projects | Portfolio ML Showcase',
-  description: 'Catalog of ML portfolio projects.'
+  title: 'Проекты | Портфолио ML-проектов',
+  description: 'Каталог ML-проектов портфолио.'
 })
 </script>
 
@@ -12,13 +12,13 @@ useSeoMeta({
     <section class="section">
       <div class="container">
         <p class="eyebrow">
-          Catalog
+          Каталог
         </p>
         <h1 class="headline">
-          Projects
+          Проекты
         </h1>
         <p class="lead">
-          A compact catalog of ML work prepared for project write-ups, embedded presentations, and interactive demo blocks.
+          Компактный каталог ML-работ с описаниями проектов, встроенными презентациями и интерактивными демо-блоками.
         </p>
       </div>
     </section>
@@ -38,4 +38,3 @@ useSeoMeta({
     </section>
   </main>
 </template>
-

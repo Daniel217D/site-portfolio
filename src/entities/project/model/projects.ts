@@ -3,8 +3,7 @@ import type { Project } from './types'
 export const projects: Project[] = [
   {
     project_name: 'sentiment-analysis',
-    title: 'Sentiment Analysis',
-    summary: 'A starter ML showcase project for text classification, presentation content, and an API-backed demo.'
+    title: 'Анализ тональности',
+    summary: 'Стартовый ML-проект для классификации текста, презентации подхода и демонстрации через внешний API.'
   }
 ]
-

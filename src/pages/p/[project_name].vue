@@ -11,13 +11,13 @@ const project = computed(() => getProjectByName(projectName.value))
 if (!project.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: 'Project not found'
+    statusMessage: 'Проект не найден'
   })
 }
 
 useSeoMeta({
-  title: () => `${project.value?.title || 'Project'} | Portfolio ML Showcase`,
-  description: () => project.value?.summary || 'ML portfolio project page.'
+  title: () => `${project.value?.title || 'Проект'} | Портфолио ML-проектов`,
+  description: () => project.value?.summary || 'Страница ML-проекта портфолио.'
 })
 </script>
 
@@ -34,4 +34,3 @@ useSeoMeta({
     </template>
   </ProjectPage>
 </template>
-

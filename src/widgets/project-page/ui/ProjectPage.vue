@@ -11,7 +11,7 @@ defineProps<{
     <section class="section">
       <div class="container">
         <NuxtLink class="eyebrow" to="/p">
-          Projects
+          Проекты
         </NuxtLink>
         <h1 class="headline">
           {{ project.title }}
@@ -26,11 +26,11 @@ defineProps<{
       <div class="container project-layout">
         <article>
           <p class="eyebrow">
-            Overview
+            Обзор
           </p>
-          <h2>Alpha project page</h2>
+          <h2>Альфа-страница проекта</h2>
           <p>
-            This page is the first static implementation of the project template. It keeps the simple text description in the page flow and reserves dedicated sections for an embedded presentation and demo.
+            Это первая статическая реализация шаблона проекта. Простое текстовое описание остаётся прямо в странице, а для презентации и демо выделены отдельные секции.
           </p>
         </article>
 
@@ -61,4 +61,3 @@ p {
   line-height: 1.65;
 }
 </style>
-
