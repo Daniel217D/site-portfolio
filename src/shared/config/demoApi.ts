@@ -1,4 +1,9 @@
-export function useDemoApiConfig() {
+export interface DemoApiConfig {
+  url: string
+  key: string
+}
+
+export function useDemoApiConfig(): DemoApiConfig {
   const config = useRuntimeConfig()
 
   return {
