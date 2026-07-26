@@ -1,6 +1,6 @@
 ---
 name: demo-component
-description: Rules for building interactive demo components that call external ML APIs from a static frontend. Use when working with demo widgets, NUXT_PUBLIC_DEMO_API_*, or loading/error states.
+description: Rules for building interactive demo components that call the external ML API from a static frontend. Use when working with demo widgets, API_URL_BASE/API_TOKEN config, or loading/error states.
 ---
 
 # Demo Component
@@ -20,18 +20,19 @@ The goal is to make interactive demos isolated, testable, and safe for a static 
 
 ## Environment variables
 
-The following are used:
+The whole API is reached through a single base URL and a single token:
 
 ```env
-NUXT_PUBLIC_DEMO_API_URL=
-NUXT_PUBLIC_DEMO_API_KEY=
+API_URL_BASE=
+API_TOKEN=
 ```
 
 Rules:
 
-* the key is considered public and must not be treated as a secret backend credential;
-* the URL and key must be read through Nuxt's public configuration;
-* do not hardcode the endpoint and key in the component.
+* the token is considered public and must not be treated as a secret backend credential;
+* the base URL and token must be read through Nuxt's public configuration;
+* per-demo endpoint paths are written directly in the code (e.g. `/tasks/iris`), not in configuration;
+* do not hardcode the base URL or token in the component.
 
 ## Architectural rules
 

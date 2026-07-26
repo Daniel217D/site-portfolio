@@ -8,7 +8,7 @@ Draft v0.1
 
 # Purpose
 
-Each project's demo interacts with a separate external API.
+Each project's demo interacts with the shared ML API through its own endpoint.
 
 A fully unique demo interface implementation is allowed for each project.
 
@@ -28,17 +28,18 @@ The specific production domain is not yet defined.
 
 # Environment Configuration
 
-Required variables:
+The whole ML API is reached through a single base URL and a single token. Endpoint paths are written directly in the code, not in configuration.
 
 ```env
-NUXT_PUBLIC_DEMO_API_URL=
-NUXT_PUBLIC_DEMO_API_KEY=
+API_URL_BASE=
+API_TOKEN=
 ```
 
 Rules:
 
-* `NUXT_PUBLIC_DEMO_API_URL` is available on the client.
-* `NUXT_PUBLIC_DEMO_API_KEY` is public and available on the client by the current design.
+* `API_URL_BASE` is the base URL of the API without a trailing slash; per-demo endpoint paths (e.g. `/tasks/iris`) are hardcoded in the client.
+* `API_TOKEN` is a single token for the whole API.
+* Both are exposed to the client through Nuxt public runtime config; `API_TOKEN` is public by the current design.
 * A production Node.js runtime is not assumed, so the demo integration is designed as client-side.
 
 ---
@@ -50,12 +51,12 @@ The first real demo integrates with the Iris classification API.
 ## Endpoint
 
 ```text
-POST <NUXT_PUBLIC_DEMO_API_URL>
-Authorization: Bearer <NUXT_PUBLIC_DEMO_API_KEY>
+POST <API_URL_BASE>/tasks/iris
+Authorization: Bearer <API_TOKEN>
 Content-Type: application/json
 ```
 
-`NUXT_PUBLIC_DEMO_API_URL` points directly at the Iris task endpoint (e.g. `http://localhost:9500/tasks/iris` in local development).
+The `/tasks/iris` path is hardcoded in the client; `API_URL_BASE` is e.g. `http://localhost:9500` in local development.
 
 ## Request
 
@@ -95,7 +96,7 @@ The API is a synchronous facade over a queue: it returns the result in the same 
 ## CORS and security
 
 * The Iris API must send CORS headers allowing the site origin and the `Authorization` header, so the static client can call it directly from the browser.
-* `NUXT_PUBLIC_DEMO_API_KEY` is public by design; treating the API token as a public demo key grants public access to the API. A dedicated public demo key or a token-free public demo endpoint is deferred to a later specification.
+* `API_TOKEN` is public by design; using the single API token on the client grants public access to the API. A dedicated public demo key or a token-free public demo endpoint is deferred to a later specification.
 
 ---
 
