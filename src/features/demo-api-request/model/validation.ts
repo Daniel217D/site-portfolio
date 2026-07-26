@@ -20,7 +20,8 @@ export function parseIrisRow(row: IrisRow): ParseRowResult {
   const sample = {} as IrisSample
 
   for (const field of IRIS_FIELDS) {
-    const raw = row[field].trim()
+    const rawValue = row[field]
+    const raw = typeof rawValue === 'string' ? rawValue.trim() : rawValue
 
     if (raw === '') {
       return { ok: false, error: 'Заполните все четыре признака в каждой строке.' }

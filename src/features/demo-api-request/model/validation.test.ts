@@ -21,6 +21,15 @@ describe('parseIrisRow', () => {
     })
   })
 
+  it('парсит числовые значения из number-инпутов', () => {
+    expect(
+      parseIrisRow({ sepal_length: 6.3, sepal_width: 3.3, petal_length: 6, petal_width: 2.5 })
+    ).toEqual({
+      ok: true,
+      sample: { sepal_length: 6.3, sepal_width: 3.3, petal_length: 6, petal_width: 2.5 }
+    })
+  })
+
   it('возвращает ошибку, если поле пустое', () => {
     expect(parseIrisRow(makeRow({ petal_width: '  ' }))).toEqual({
       ok: false,
