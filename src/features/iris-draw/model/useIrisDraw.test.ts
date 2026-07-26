@@ -26,6 +26,22 @@ describe('useIrisDraw', () => {
     expect(state.species).toBe('versicolor')
   })
 
+  it('setSample заполняет точки пресетом и сразу предсказывает', async () => {
+    const request = vi.fn().mockResolvedValue({ task_id: 'id', status: 'done', result: ['virginica'] })
+    const { setSample, state } = useIrisDraw({ request })
+
+    await setSample({ sepal_length: 6.5, sepal_width: 3.0, petal_length: 5.5, petal_width: 2.0 })
+
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(request.mock.calls[0][0][0]).toEqual({
+      sepal_length: 6.5,
+      sepal_width: 3.0,
+      petal_length: 5.5,
+      petal_width: 2.0
+    })
+    expect(state.species).toBe('virginica')
+  })
+
   it('переходит в error при отказе запроса', async () => {
     const request = vi.fn().mockRejectedValue(new Error('Сеть недоступна'))
     const { predict, state } = useIrisDraw({ request })

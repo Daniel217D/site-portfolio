@@ -2,7 +2,7 @@ import { reactive } from 'vue'
 import type { IrisApiResponse, IrisSample } from '~/shared/api/iris'
 import { requestIris } from '~/shared/api/iris'
 import { useApiConfig } from '~/shared/config/api'
-import { defaultDots, dotsToSample } from './geometry'
+import { IRIS_FIELD_META, defaultDots, dotsToSample, sampleToDots } from './geometry'
 import type { IrisField, NormalizedDots } from './geometry'
 import { parseSpecies } from './parseSpecies'
 import type { DrawState } from './types'
@@ -26,6 +26,15 @@ export function useIrisDraw(options: UseIrisDrawOptions = {}) {
 
   function setDot(field: IrisField, normalized: number) {
     dots[field] = normalized
+  }
+
+  // Fill every dot from a sample (e.g. a species preset) and predict at once.
+  function setSample(sample: IrisSample) {
+    const next = sampleToDots(sample)
+    for (const meta of IRIS_FIELD_META) {
+      dots[meta.field] = next[meta.field]
+    }
+    return predict()
   }
 
   function cancelPredict() {
@@ -69,5 +78,5 @@ export function useIrisDraw(options: UseIrisDrawOptions = {}) {
     }
   }
 
-  return { dots, state, setDot, schedulePredict, cancelPredict, predict }
+  return { dots, state, setDot, setSample, schedulePredict, cancelPredict, predict }
 }

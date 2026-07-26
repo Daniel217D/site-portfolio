@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Project } from '~/entities/project'
-import { IRIS_FIELD_META, pointerToNorm, speciesVisual, useIrisDraw } from '~/features/iris-draw'
-import type { IrisField } from '~/features/iris-draw'
+import { IRIS_FIELD_META, IRIS_PRESETS, pointerToNorm, speciesVisual, useIrisDraw } from '~/features/iris-draw'
+import type { IrisField, IrisPreset } from '~/features/iris-draw'
 import { dotPoint, irisLayout, renderInput, renderPlaceholder, renderResultFlower } from './renderIris'
 
 defineProps<{
@@ -18,7 +18,12 @@ const resultCanvas = ref<HTMLCanvasElement | null>(null)
 let inputCtx: CanvasRenderingContext2D | null = null
 let resultCtx: CanvasRenderingContext2D | null = null
 
-const { dots, state, setDot, schedulePredict, cancelPredict, predict } = useIrisDraw()
+const presets = IRIS_PRESETS
+const { dots, state, setDot, setSample, schedulePredict, cancelPredict, predict } = useIrisDraw()
+
+function applyPreset(preset: IrisPreset) {
+  void setSample(preset.sample)
+}
 
 const { centreX, centreY, maxRadius } = irisLayout(SIZE)
 let activeField: IrisField | null = null
@@ -157,6 +162,17 @@ onBeforeUnmount(() => {
           @pointercancel="onPointerUp"
         />
         <figcaption>Признаки (чаш. — чашелистик, леп. — лепесток)</figcaption>
+        <div class="preset-buttons">
+          <button
+            v-for="preset in presets"
+            :key="preset.species"
+            type="button"
+            class="preset-button"
+            @click="applyPreset(preset)"
+          >
+            {{ preset.label }}
+          </button>
+        </div>
       </figure>
 
       <figure class="draw-cell">
@@ -232,6 +248,29 @@ figcaption {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--color-muted);
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.preset-button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.preset-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .demo-error {
