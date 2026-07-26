@@ -42,6 +42,16 @@ defineProps<{
 </template>
 
 <style scoped>
+/* Collapse the vertical padding between the title and the overview/demo
+   sections on the project page (the global .section adds 72px each side). */
+.page-shell > .section:first-child {
+  padding-bottom: 0;
+}
+
+.page-shell > .section:first-child + .section {
+  padding-top: 0;
+}
+
 .project-layout {
   display: grid;
   gap: 24px;

@@ -9,7 +9,7 @@ defineProps<{
   project: Project
 }>()
 
-const SIZE = 320
+const SIZE = 360
 const GRAB_RADIUS = 70
 
 const inputCanvas = ref<HTMLCanvasElement | null>(null)
@@ -18,7 +18,7 @@ const resultCanvas = ref<HTMLCanvasElement | null>(null)
 let inputCtx: CanvasRenderingContext2D | null = null
 let resultCtx: CanvasRenderingContext2D | null = null
 
-const { dots, state, setDot, schedulePredict, cancelPredict } = useIrisDraw()
+const { dots, state, setDot, schedulePredict, cancelPredict, predict } = useIrisDraw()
 
 const { centreX, centreY, maxRadius } = irisLayout(SIZE)
 let activeField: IrisField | null = null
@@ -123,6 +123,8 @@ onMounted(() => {
   if (resultCanvas.value) resultCtx = setupCanvas(resultCanvas.value)
   drawInput()
   drawResult()
+  // Predict the default sample right away so the page opens with a result.
+  void predict()
 })
 
 onBeforeUnmount(() => {
@@ -154,7 +156,7 @@ onBeforeUnmount(() => {
           @pointerup="onPointerUp"
           @pointercancel="onPointerUp"
         />
-        <figcaption>Признаки</figcaption>
+        <figcaption>Признаки (чаш. — чашелистик, леп. — лепесток)</figcaption>
       </figure>
 
       <figure class="draw-cell">

@@ -91,12 +91,23 @@ export function renderInput(ctx: CanvasRenderingContext2D, size: number, dots: N
     ctx.fillStyle = COLOR.dotCore
     ctx.fill()
 
-    // Label just outside the axis end, aligned to the axis direction.
-    const labelX = centre.x + Math.cos(meta.angle) * (maxRadius + 10)
-    const labelY = centre.y + Math.sin(meta.angle) * (maxRadius + 14)
+    // Label near the axis end. Horizontal labels are anchored to the canvas
+    // edges so long words stay fully inside; vertical ones are centred.
+    const cos = Math.cos(meta.angle)
+    const sin = Math.sin(meta.angle)
+    let labelX = centre.x
+    if (cos > 0.3) {
+      ctx.textAlign = 'right'
+      labelX = size - 6
+    } else if (cos < -0.3) {
+      ctx.textAlign = 'left'
+      labelX = 6
+    } else {
+      ctx.textAlign = 'center'
+    }
+    const labelY = centre.y + sin * (maxRadius + 16)
     ctx.fillStyle = COLOR.muted
-    ctx.textAlign = Math.abs(Math.cos(meta.angle)) < 0.3 ? 'center' : Math.cos(meta.angle) > 0 ? 'left' : 'right'
-    ctx.fillText(meta.label, labelX, labelY)
+    ctx.fillText(meta.short, labelX, labelY)
   })
 
   // Centre pin.

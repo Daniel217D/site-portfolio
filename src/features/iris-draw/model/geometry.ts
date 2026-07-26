@@ -7,6 +7,8 @@ export type IrisField = 'sepal_length' | 'sepal_width' | 'petal_length' | 'petal
 export interface FieldMeta {
   field: IrisField
   label: string
+  // Compact label drawn on the canvas, where the full one would be clipped.
+  short: string
   min: number
   max: number
   angle: number
@@ -15,10 +17,10 @@ export interface FieldMeta {
 // Ranges follow the realistic spread of the Iris dataset; angles place the four
 // dots at top / right / bottom / left so the connecting shape reads as a flower.
 export const IRIS_FIELD_META: readonly FieldMeta[] = [
-  { field: 'sepal_length', label: 'Длина чашелистика', min: 4.3, max: 7.9, angle: -Math.PI / 2 },
-  { field: 'sepal_width', label: 'Ширина чашелистика', min: 2.0, max: 4.4, angle: 0 },
-  { field: 'petal_length', label: 'Длина лепестка', min: 1.0, max: 6.9, angle: Math.PI / 2 },
-  { field: 'petal_width', label: 'Ширина лепестка', min: 0.1, max: 2.5, angle: Math.PI }
+  { field: 'sepal_length', label: 'Длина чашелистика', short: 'чаш. длина', min: 4.3, max: 7.9, angle: -Math.PI / 2 },
+  { field: 'sepal_width', label: 'Ширина чашелистика', short: 'чаш. ширина', min: 2.0, max: 4.4, angle: 0 },
+  { field: 'petal_length', label: 'Длина лепестка', short: 'леп. длина', min: 1.0, max: 6.9, angle: Math.PI / 2 },
+  { field: 'petal_width', label: 'Ширина лепестка', short: 'леп. ширина', min: 0.1, max: 2.5, angle: Math.PI }
 ] as const
 
 // Normalized radius of each dot, in [0, 1]. This is the resolution-independent
