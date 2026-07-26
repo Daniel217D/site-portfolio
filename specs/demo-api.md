@@ -60,14 +60,14 @@ The `/tasks/iris` path is hardcoded in the client; `API_URL_BASE` is e.g. `http:
 
 ## Request
 
-Each feature is an array of samples. The demo submits a single sample, i.e. arrays of length 1.
+Each feature is an array of samples. The demo submits one entry per form row, so the arrays have length N (one value per row).
 
 ```json
 {
-  "sepal_length": [5.1],
-  "sepal_width": [3.5],
-  "petal_length": [1.4],
-  "petal_width": [0.2]
+  "sepal_length": [5.1, 6.3],
+  "sepal_width": [3.5, 3.3],
+  "petal_length": [1.4, 6.0],
+  "petal_width": [0.2, 2.5]
 }
 ```
 
@@ -79,12 +79,12 @@ The API is a synchronous facade over a queue: it returns the result in the same 
 {
   "task_id": "58b26df9-4ccb-4e3f-9fa4-fda5c4e3a52c",
   "status": "done",
-  "result": ["setosa"]
+  "result": ["setosa", "virginica"]
 }
 ```
 
 * `status` is `"done"` or `"error"`.
-* `result` is an array of predicted class labels, aligned with the input samples. The demo reads `result[0]`.
+* `result` is an array of predicted class labels, aligned by index with the input samples. The demo shows `result[i]` next to form row `i`, and treats a length mismatch as an error.
 
 ## Error handling
 
