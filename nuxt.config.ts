@@ -19,8 +19,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      demoApiUrl: process.env.NUXT_PUBLIC_DEMO_API_URL || '',
-      demoApiKey: process.env.NUXT_PUBLIC_DEMO_API_KEY || ''
+      apiUrlBase: process.env.API_URL_BASE || '',
+      apiToken: process.env.API_TOKEN || ''
     }
   },
   nitro: {

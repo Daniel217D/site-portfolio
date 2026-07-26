@@ -1,5 +1,7 @@
-import type { DemoApiConfig } from '~/shared/config/demoApi'
+import type { ApiConfig } from '~/shared/config/api'
 import type { IrisApiRequest, IrisApiResponse, IrisSample } from './types'
+
+export const IRIS_ENDPOINT = '/tasks/iris'
 
 export function toRequestBody(sample: IrisSample): IrisApiRequest {
   return {
@@ -11,16 +13,18 @@ export function toRequestBody(sample: IrisSample): IrisApiRequest {
 }
 
 export async function requestIris(
-  config: DemoApiConfig,
+  config: ApiConfig,
   sample: IrisSample
 ): Promise<IrisApiResponse> {
-  if (!config.url) {
-    throw new Error('URL demo API пока не настроен.')
+  if (!config.baseUrl) {
+    throw new Error('Базовый URL API пока не настроен.')
   }
 
-  return await $fetch<IrisApiResponse>(config.url, {
+  const url = `${config.baseUrl.replace(/\/$/, '')}${IRIS_ENDPOINT}`
+
+  return await $fetch<IrisApiResponse>(url, {
     method: 'POST',
-    headers: config.key ? { Authorization: `Bearer ${config.key}` } : undefined,
+    headers: config.token ? { Authorization: `Bearer ${config.token}` } : undefined,
     body: toRequestBody(sample)
   })
 }

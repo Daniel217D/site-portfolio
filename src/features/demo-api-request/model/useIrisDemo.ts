@@ -1,7 +1,7 @@
 import { computed, reactive } from 'vue'
 import type { IrisApiResponse, IrisSample } from '~/shared/api/iris'
 import { requestIris } from '~/shared/api/iris'
-import { useDemoApiConfig } from '~/shared/config/demoApi'
+import { useApiConfig } from '~/shared/config/api'
 import { mapIrisResponse } from './mapResponse'
 import { parseIrisForm } from './validation'
 import type { DemoRequestState, IrisForm } from './types'
@@ -30,7 +30,7 @@ export function useIrisDemo(options: UseIrisDemoOptions = {}) {
   })
 
   const request: IrisRequestFn =
-    options.request ?? ((sample) => requestIris(useDemoApiConfig(), sample))
+    options.request ?? ((sample) => requestIris(useApiConfig(), sample))
 
   const canSubmit = computed(() => state.status !== 'loading')
 
