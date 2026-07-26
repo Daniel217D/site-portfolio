@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { getProjectByName } from '~/entities/project'
 import ProjectDemo from '~/widgets/project-demo/ui/ProjectDemo.vue'
+import IrisDrawDemo from '~/widgets/iris-draw-demo/ui/IrisDrawDemo.vue'
 import ProjectPage from '~/widgets/project-page/ui/ProjectPage.vue'
 import ProjectPresentation from '~/widgets/project-presentation/ui/ProjectPresentation.vue'
 
@@ -31,6 +32,9 @@ useSeoMeta({
 
     <template #demo>
       <ProjectDemo :project="project" />
+      <ClientOnly>
+        <IrisDrawDemo :project="project" />
+      </ClientOnly>
     </template>
   </ProjectPage>
 </template>

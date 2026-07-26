@@ -100,6 +100,25 @@ The API is a synchronous facade over a queue: it returns the result in the same 
 
 ---
 
+# Iris Draw Demo (second interface)
+
+A second, illustrative interface for the same Iris endpoint. It trades the numeric form for a drawing surface, but reuses the same client (`shared/api/iris`) and the same request/response contract.
+
+## Interaction
+
+* The user manipulates four dots on an input canvas. Each dot corresponds to one Iris feature and is constrained to its own axis radiating from the canvas centre (sepal length — top, sepal width — right, petal length — bottom, petal width — left).
+* The radial distance of a dot from the centre maps linearly to that feature's realistic range:
+  * sepal length `4.3–7.9`, sepal width `2.0–4.4`, petal length `1.0–6.9`, petal width `0.1–2.5`.
+* There is **no submit button**. When the user stops dragging, a debounced prediction fires automatically.
+* The request is a single sample: the same `POST /tasks/iris` endpoint, with each feature array of length 1. `result[0]` is the predicted species.
+* The predicted species is rendered as a stylised iris illustration on a second (output) canvas — setosa, versicolor, and virginica differ in petal size and colour. Real photographs may replace the illustration in a later iteration.
+
+## States
+
+Same `idle | loading | success | error` contract as the form demo. Errors (network/CORS, `401`, `504`, `status: "error"`) are surfaced in a controlled way and the canvases degrade predictably (the output canvas shows an idle/loading/error placeholder instead of a flower).
+
+---
+
 # Further Detailing
 
 The API's full OpenAPI specification will be added later.
