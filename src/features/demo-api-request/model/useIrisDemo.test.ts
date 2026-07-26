@@ -23,7 +23,8 @@ describe('useIrisDemo', () => {
 
   it('не вызывает API и переходит в error при невалидной форме', async () => {
     const request = vi.fn()
-    const { submit, state } = useIrisDemo({ request })
+    const { form, submit, state } = useIrisDemo({ request })
+    form.petal_width = ''
 
     await submit()
 

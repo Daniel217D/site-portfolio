@@ -14,10 +14,10 @@ export interface UseIrisDemoOptions {
 
 function createForm(): IrisForm {
   return {
-    sepal_length: '',
-    sepal_width: '',
-    petal_length: '',
-    petal_width: ''
+    sepal_length: '5.1',
+    sepal_width: '3.5',
+    petal_length: '1.4',
+    petal_width: '0.2'
   }
 }
 
