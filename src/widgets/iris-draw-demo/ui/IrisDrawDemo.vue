@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Project } from '~/entities/project'
-import { IRIS_FIELD_META, IRIS_PRESETS, pointerToNorm, speciesVisual, useIrisDraw } from '~/features/iris-draw'
-import type { IrisField, IrisPreset } from '~/features/iris-draw'
-import { dotPoint, irisLayout, renderInput, renderPlaceholder, renderResultFlower } from './renderIris'
+import { IRIS_PRESETS, spanToNorm, speciesVisual, useIrisDraw } from '~/features/iris-draw'
+import type { IrisDim, IrisField, IrisPreset } from '~/features/iris-draw'
+import { computeHandles, renderInput, renderPlaceholder, renderResultFlower, spanLimits } from './renderIris'
 
 defineProps<{
   project: Project
 }>()
 
 const SIZE = 360
-const GRAB_RADIUS = 70
+const GRAB_RADIUS = 26
 
 const inputCanvas = ref<HTMLCanvasElement | null>(null)
 const resultCanvas = ref<HTMLCanvasElement | null>(null)
@@ -25,8 +25,14 @@ function applyPreset(preset: IrisPreset) {
   void setSample(preset.sample)
 }
 
-const { centreX, centreY, maxRadius } = irisLayout(SIZE)
-let activeField: IrisField | null = null
+interface ActiveHandle {
+  field: IrisField
+  dim: IrisDim
+  centreX: number
+  centreY: number
+}
+
+let active: ActiveHandle | null = null
 
 function setupCanvas(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
   const dpr = window.devicePixelRatio || 1
@@ -46,7 +52,7 @@ function drawResult() {
   if (!resultCtx) return
 
   if (state.status === 'idle') {
-    renderPlaceholder(resultCtx, SIZE, 'Двигайте точки слева')
+    renderPlaceholder(resultCtx, SIZE, 'Меняйте ромбы слева')
     return
   }
   if (state.status === 'loading') {
@@ -73,16 +79,15 @@ function pointerPos(event: PointerEvent): { x: number, y: number } {
   }
 }
 
-function nearestField(x: number, y: number): IrisField | null {
-  let best: IrisField | null = null
+function nearestHandle(x: number, y: number): ActiveHandle | null {
+  let best: ActiveHandle | null = null
   let bestDistance = GRAB_RADIUS
 
-  for (const meta of IRIS_FIELD_META) {
-    const point = dotPoint(SIZE, meta.angle, dots[meta.field])
-    const distance = Math.hypot(point.x - x, point.y - y)
+  for (const handle of computeHandles(SIZE, dots)) {
+    const distance = Math.hypot(handle.x - x, handle.y - y)
     if (distance <= bestDistance) {
       bestDistance = distance
-      best = meta.field
+      best = { field: handle.field, dim: handle.dim, centreX: handle.centreX, centreY: handle.centreY }
     }
   }
 
@@ -90,32 +95,32 @@ function nearestField(x: number, y: number): IrisField | null {
 }
 
 function moveActive(x: number, y: number) {
-  if (!activeField) return
-  const meta = IRIS_FIELD_META.find((item) => item.field === activeField)
-  if (!meta) return
-  setDot(activeField, pointerToNorm(x - centreX, y - centreY, meta.angle, maxRadius))
+  if (!active) return
+  const limits = spanLimits(SIZE, active.dim)
+  const span = active.dim === 'length' ? Math.abs(y - active.centreY) : Math.abs(x - active.centreX)
+  setDot(active.field, spanToNorm(span, limits.min, limits.max))
 }
 
 function onPointerDown(event: PointerEvent) {
   const { x, y } = pointerPos(event)
-  const field = nearestField(x, y)
-  if (!field) return
+  const handle = nearestHandle(x, y)
+  if (!handle) return
 
-  activeField = field
+  active = handle
   cancelPredict()
   inputCanvas.value?.setPointerCapture(event.pointerId)
   moveActive(x, y)
 }
 
 function onPointerMove(event: PointerEvent) {
-  if (!activeField) return
+  if (!active) return
   const { x, y } = pointerPos(event)
   moveActive(x, y)
 }
 
 function onPointerUp(event: PointerEvent) {
-  if (!activeField) return
-  activeField = null
+  if (!active) return
+  active = null
   inputCanvas.value?.releasePointerCapture(event.pointerId)
   schedulePredict()
 }
@@ -145,8 +150,9 @@ onBeforeUnmount(() => {
       </p>
       <h2>Нарисуйте ирис</h2>
       <p>
-        Перетаскивайте четыре точки — каждая задаёт один признак цветка. Кнопки нет: как только вы
-        отпускаете точку, демо само отправляет запрос и рисует предсказанный вид справа.
+        Два ромба: верхний — лепесток, нижний — чашелистик. Тяните вершины, чтобы менять диагонали:
+        вертикаль задаёт длину, горизонталь — ширину. Кнопки нет: как только вы отпускаете вершину,
+        демо само отправляет запрос и рисует предсказанный вид справа.
       </p>
     </div>
 
@@ -161,7 +167,7 @@ onBeforeUnmount(() => {
           @pointerup="onPointerUp"
           @pointercancel="onPointerUp"
         />
-        <figcaption>Признаки (чаш. — чашелистик, леп. — лепесток)</figcaption>
+        <figcaption>Вертикаль — длина, горизонталь — ширина</figcaption>
         <div class="preset-buttons">
           <button
             v-for="preset in presets"

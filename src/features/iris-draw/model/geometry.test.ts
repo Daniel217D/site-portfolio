@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  IRIS_FIELD_META,
-  clamp01,
-  defaultDots,
-  dotsToSample,
-  pointerToNorm,
-  sampleToDots
-} from './geometry'
+import { clamp01, defaultDots, dotsToSample, fieldFor, sampleToDots, spanToNorm } from './geometry'
 
 describe('clamp01', () => {
   it('ограничивает значение диапазоном [0, 1]', () => {
     expect(clamp01(-0.5)).toBe(0)
     expect(clamp01(1.5)).toBe(1)
     expect(clamp01(0.3)).toBe(0.3)
+  })
+})
+
+describe('fieldFor', () => {
+  it('возвращает поле по части цветка и измерению', () => {
+    expect(fieldFor('petal', 'length')).toBe('petal_length')
+    expect(fieldFor('sepal', 'width')).toBe('sepal_width')
   })
 })
 
@@ -58,15 +58,15 @@ describe('dotsToSample / sampleToDots', () => {
   })
 })
 
-describe('pointerToNorm', () => {
-  it('проецирует смещение на ось поля и нормализует по радиусу', () => {
-    const rightAxis = IRIS_FIELD_META.find((meta) => meta.field === 'sepal_width')!
-    // Ось смотрит вправо (angle = 0): смещение по x на половину радиуса → 0.5.
-    expect(pointerToNorm(60, 0, rightAxis.angle, 120)).toBe(0.5)
+describe('spanToNorm', () => {
+  it('нормализует длину диагонали по пиксельным границам', () => {
+    expect(spanToNorm(12, 12, 72)).toBe(0)
+    expect(spanToNorm(42, 12, 72)).toBe(0.5)
+    expect(spanToNorm(72, 12, 72)).toBe(1)
   })
 
-  it('обрезает проекцию за пределами радиуса', () => {
-    expect(pointerToNorm(240, 0, 0, 120)).toBe(1)
-    expect(pointerToNorm(-240, 0, 0, 120)).toBe(0)
+  it('обрезает значения за пределами границ', () => {
+    expect(spanToNorm(0, 12, 72)).toBe(0)
+    expect(spanToNorm(200, 12, 72)).toBe(1)
   })
 })

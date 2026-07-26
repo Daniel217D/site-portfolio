@@ -1,30 +1,33 @@
 import type { IrisSample } from '~/shared/api/iris'
 
 export type IrisField = 'sepal_length' | 'sepal_width' | 'petal_length' | 'petal_width'
+export type IrisPart = 'petal' | 'sepal'
+export type IrisDim = 'length' | 'width'
 
-// Each feature is a draggable dot pinned to its own axis radiating from the
-// canvas centre. `angle` is a canvas-space angle (0 = right, PI/2 = down).
+// The canvas draws two rhombuses (petal on top, sepal below). Each feature is a
+// half-diagonal of its rhombus: `dim: 'length'` is the vertical diagonal,
+// `dim: 'width'` the horizontal one.
 export interface FieldMeta {
   field: IrisField
   label: string
-  // Compact label drawn on the canvas, where the full one would be clipped.
   short: string
+  part: IrisPart
+  dim: IrisDim
   min: number
   max: number
-  angle: number
 }
 
-// Ranges follow the realistic spread of the Iris dataset; angles place the four
-// dots at top / right / bottom / left so the connecting shape reads as a flower.
+// Ranges follow the realistic spread of the Iris dataset.
 export const IRIS_FIELD_META: readonly FieldMeta[] = [
-  { field: 'sepal_length', label: 'Длина чашелистика', short: 'чаш. длина', min: 4.3, max: 7.9, angle: -Math.PI / 2 },
-  { field: 'sepal_width', label: 'Ширина чашелистика', short: 'чаш. ширина', min: 2.0, max: 4.4, angle: 0 },
-  { field: 'petal_length', label: 'Длина лепестка', short: 'леп. длина', min: 1.0, max: 6.9, angle: Math.PI / 2 },
-  { field: 'petal_width', label: 'Ширина лепестка', short: 'леп. ширина', min: 0.1, max: 2.5, angle: Math.PI }
+  { field: 'sepal_length', label: 'Длина чашелистика', short: 'длина', part: 'sepal', dim: 'length', min: 4.3, max: 7.9 },
+  { field: 'sepal_width', label: 'Ширина чашелистика', short: 'ширина', part: 'sepal', dim: 'width', min: 2.0, max: 4.4 },
+  { field: 'petal_length', label: 'Длина лепестка', short: 'длина', part: 'petal', dim: 'length', min: 1.0, max: 6.9 },
+  { field: 'petal_width', label: 'Ширина лепестка', short: 'ширина', part: 'petal', dim: 'width', min: 0.1, max: 2.5 }
 ] as const
 
-// Normalized radius of each dot, in [0, 1]. This is the resolution-independent
-// source of truth; the widget maps it to pixels, geometry maps it to features.
+// Normalized half-diagonal of each dot, in [0, 1]. This is the
+// resolution-independent source of truth; the widget maps it to pixels, and
+// geometry maps it to feature values.
 export type NormalizedDots = Record<IrisField, number>
 
 export function clamp01(value: number): number {
@@ -35,6 +38,12 @@ export function clamp01(value: number): number {
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10
+}
+
+export function fieldFor(part: IrisPart, dim: IrisDim): IrisField {
+  const meta = IRIS_FIELD_META.find((item) => item.part === part && item.dim === dim)
+  if (!meta) throw new Error(`No Iris field for ${part} ${dim}`)
+  return meta.field
 }
 
 export function dotsToSample(dots: NormalizedDots): IrisSample {
@@ -62,9 +71,7 @@ export function defaultDots(): NormalizedDots {
   return sampleToDots({ sepal_length: 5.1, sepal_width: 3.5, petal_length: 1.4, petal_width: 0.2 })
 }
 
-// Projects a pointer offset (from the centre) onto a dot's fixed axis and returns
-// the resulting normalized radius, so dragging feels constrained to the axis.
-export function pointerToNorm(dx: number, dy: number, angle: number, maxRadius: number): number {
-  const projection = dx * Math.cos(angle) + dy * Math.sin(angle)
-  return clamp01(projection / maxRadius)
+// Maps a dragged half-diagonal span (in px) back to a normalized [0, 1] value.
+export function spanToNorm(span: number, min: number, max: number): number {
+  return clamp01((span - min) / (max - min))
 }

@@ -106,12 +106,13 @@ A second, illustrative interface for the same Iris endpoint. It trades the numer
 
 ## Interaction
 
-* The user manipulates four dots on an input canvas. Each dot corresponds to one Iris feature and is constrained to its own axis radiating from the canvas centre (sepal length — top, sepal width — right, petal length — bottom, petal width — left).
-* The radial distance of a dot from the centre maps linearly to that feature's realistic range:
+* The input canvas shows **two rhombuses stacked vertically** — the upper one is the petal, the lower one is the sepal. Each rhombus has a vertical and a horizontal diagonal, drawn as golden double-arrows, that the user drags by its vertices.
+* Each rhombus maps its diagonals to that part's two features: the **vertical** diagonal is the length, the **horizontal** diagonal is the width. A dragged half-diagonal (in px) maps linearly to the feature's realistic range:
   * sepal length `4.3–7.9`, sepal width `2.0–4.4`, petal length `1.0–6.9`, petal width `0.1–2.5`.
-* There is **no submit button**. When the user stops dragging, a debounced prediction fires automatically.
+* Three preset buttons (Setosa / Versicolor / Virginica) fill the rhombuses with that species' median measurements and predict at once.
+* There is **no submit button**. When the user stops dragging, a debounced prediction fires automatically; the page also predicts the default sample on load.
 * The request is a single sample: the same `POST /tasks/iris` endpoint, with each feature array of length 1. `result[0]` is the predicted species.
-* The predicted species is rendered as a stylised iris illustration on a second (output) canvas — setosa, versicolor, and virginica differ in petal size and colour. Real photographs may replace the illustration in a later iteration.
+* The predicted species is rendered as a stylised iris on a second (output) canvas — three drooping falls, three upright standards, and a yellow beard; setosa, versicolor, and virginica differ in petal size and colour. Real photographs may replace the illustration in a later iteration.
 
 ## States
 

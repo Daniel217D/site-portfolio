@@ -5,10 +5,11 @@ export {
   clamp01,
   defaultDots,
   dotsToSample,
-  pointerToNorm,
-  sampleToDots
+  fieldFor,
+  sampleToDots,
+  spanToNorm
 } from './model/geometry'
-export type { FieldMeta, IrisField, NormalizedDots } from './model/geometry'
+export type { FieldMeta, IrisDim, IrisField, IrisPart, NormalizedDots } from './model/geometry'
 export { speciesVisual } from './model/species'
 export type { IrisSpecies, SpeciesVisual } from './model/species'
 export { IRIS_PRESETS } from './model/presets'
