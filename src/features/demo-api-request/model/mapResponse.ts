@@ -1,15 +1,15 @@
 import type { IrisApiResponse } from '~/shared/api/iris'
 
-export function mapIrisResponse(response: IrisApiResponse): string {
+export function mapIrisResponse(response: IrisApiResponse, expectedCount: number): string[] {
   if (response.status === 'error') {
     throw new Error('Модель вернула ошибку при обработке запроса.')
   }
 
-  const species = response.result?.[0]
+  const result = response.result
 
-  if (!species) {
-    throw new Error('Demo API вернул пустой результат.')
+  if (!Array.isArray(result) || result.length !== expectedCount) {
+    throw new Error('Demo API вернул неполный результат.')
   }
 
-  return species
+  return result
 }

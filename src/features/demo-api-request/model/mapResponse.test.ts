@@ -3,21 +3,21 @@ import { describe, expect, it } from 'vitest'
 import { mapIrisResponse } from './mapResponse'
 
 describe('mapIrisResponse', () => {
-  it('возвращает первый предсказанный класс при status done', () => {
+  it('возвращает предсказанные классы при status done', () => {
     expect(
-      mapIrisResponse({ task_id: 'id', status: 'done', result: ['setosa', 'virginica'] })
-    ).toBe('setosa')
+      mapIrisResponse({ task_id: 'id', status: 'done', result: ['setosa', 'virginica'] }, 2)
+    ).toEqual(['setosa', 'virginica'])
   })
 
   it('бросает ошибку при status error', () => {
     expect(() =>
-      mapIrisResponse({ task_id: 'id', status: 'error', result: [] })
+      mapIrisResponse({ task_id: 'id', status: 'error', result: [] }, 1)
     ).toThrow('Модель вернула ошибку')
   })
 
-  it('бросает ошибку при пустом результате', () => {
+  it('бросает ошибку при несовпадении числа результатов', () => {
     expect(() =>
-      mapIrisResponse({ task_id: 'id', status: 'done', result: [] })
-    ).toThrow('пустой результат')
+      mapIrisResponse({ task_id: 'id', status: 'done', result: ['setosa'] }, 2)
+    ).toThrow('неполный результат')
   })
 })

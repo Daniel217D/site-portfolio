@@ -7,13 +7,13 @@ defineProps<{
 }>()
 
 const fields = [
-  { key: 'sepal_length', label: 'Длина чашелистика (см)', placeholder: '5.1' },
-  { key: 'sepal_width', label: 'Ширина чашелистика (см)', placeholder: '3.5' },
-  { key: 'petal_length', label: 'Длина лепестка (см)', placeholder: '1.4' },
-  { key: 'petal_width', label: 'Ширина лепестка (см)', placeholder: '0.2' }
+  { key: 'sepal_length', label: 'Длина чашелистика', placeholder: '5.1' },
+  { key: 'sepal_width', label: 'Ширина чашелистика', placeholder: '3.5' },
+  { key: 'petal_length', label: 'Длина лепестка', placeholder: '1.4' },
+  { key: 'petal_width', label: 'Ширина лепестка', placeholder: '0.2' }
 ] as const
 
-const { form, state, canSubmit, submit } = useIrisDemo()
+const { rows, state, canSubmit, addRow, removeRow, submit } = useIrisDemo()
 </script>
 
 <template>
@@ -24,34 +24,59 @@ const { form, state, canSubmit, submit } = useIrisDemo()
       </p>
       <h2>Классификатор ирисов</h2>
       <p>
-        Введите четыре признака цветка — демо отправит их во внешний ML API и покажет предсказанный вид ириса.
+        Введите признаки одного или нескольких цветков — демо отправит их во внешний ML API
+        и покажет предсказанный вид справа от каждой строки.
       </p>
     </div>
 
     <form class="demo-form" @submit.prevent="submit">
-      <div class="demo-grid">
-        <div v-for="field in fields" :key="field.key" class="demo-field">
-          <label :for="`iris-${field.key}`">{{ field.label }}</label>
+      <div class="demo-table">
+        <div class="demo-head">
+          <span v-for="field in fields" :key="field.key">{{ field.label }}</span>
+          <span>Результат</span>
+          <span aria-hidden="true" />
+        </div>
+
+        <div v-for="(row, index) in rows" :key="index" class="demo-row">
           <input
-            :id="`iris-${field.key}`"
-            v-model="form[field.key]"
+            v-for="field in fields"
+            :key="field.key"
+            v-model="row[field.key]"
             type="number"
             step="0.1"
             min="0"
             inputmode="decimal"
             :placeholder="field.placeholder"
+            :aria-label="`${field.label}, строка ${index + 1}`"
           >
+          <span
+            class="demo-cell-result"
+            :class="{ 'is-filled': state.status === 'success' && state.results[index] }"
+          >
+            {{ state.status === 'success' ? state.results[index] : '—' }}
+          </span>
+          <button
+            type="button"
+            class="demo-remove"
+            :disabled="rows.length <= 1"
+            :aria-label="`Удалить строку ${index + 1}`"
+            @click="removeRow(index)"
+          >
+            ×
+          </button>
         </div>
       </div>
 
-      <button type="submit" :disabled="!canSubmit">
-        {{ state.status === 'loading' ? 'Определяем...' : 'Определить вид' }}
-      </button>
+      <div class="demo-controls">
+        <button type="button" class="demo-secondary" @click="addRow">
+          Добавить строку
+        </button>
+        <button type="submit" :disabled="!canSubmit">
+          {{ state.status === 'loading' ? 'Определяем...' : 'Определить виды' }}
+        </button>
+      </div>
     </form>
 
-    <p v-if="state.status === 'success'" class="demo-result">
-      Предсказанный вид: <strong>{{ state.species }}</strong>
-    </p>
     <p v-if="state.status === 'error'" class="demo-error">
       {{ state.error }}
     </p>
@@ -80,58 +105,105 @@ p {
 
 .demo-form {
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 
-.demo-grid {
+.demo-table {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
+  overflow-x: auto;
 }
 
-.demo-field {
+.demo-head,
+.demo-row {
   display: grid;
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(90px, 1fr)) minmax(110px, 0.8fr) 40px;
+  gap: 10px;
+  align-items: center;
+  min-width: 560px;
 }
 
-label {
+.demo-head {
   font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--color-muted);
 }
 
 input {
   width: 100%;
   border: 1px solid var(--color-line);
   border-radius: 6px;
-  padding: 12px;
+  padding: 10px;
   background: var(--color-surface);
   color: var(--color-ink);
 }
 
-button {
-  justify-self: start;
+.demo-cell-result {
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.demo-cell-result.is-filled {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.demo-remove {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.demo-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button[type='submit'],
+.demo-secondary {
   min-height: 42px;
-  border: 0;
   border-radius: 6px;
   padding: 0 16px;
-  background: var(--color-accent);
-  color: white;
   cursor: pointer;
   font-weight: 700;
 }
 
-button:disabled {
+button[type='submit'] {
+  border: 0;
+  background: var(--color-accent);
+  color: white;
+}
+
+button[type='submit']:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
 
-.demo-result,
+.demo-secondary {
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
 .demo-error {
   padding: 12px;
   border-radius: 6px;
   background: var(--color-surface);
-}
-
-.demo-error {
   color: #9b2f1f;
 }
 </style>

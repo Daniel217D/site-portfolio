@@ -1,4 +1,4 @@
-export interface IrisForm {
+export interface IrisRow {
   sepal_length: string
   sepal_width: string
   petal_length: string
@@ -7,6 +7,6 @@ export interface IrisForm {
 
 export interface DemoRequestState {
   status: 'idle' | 'loading' | 'success' | 'error'
-  species: string
   error: string
+  results: string[]
 }

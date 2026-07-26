@@ -1,5 +1,5 @@
 import type { IrisSample } from '~/shared/api/iris'
-import type { IrisForm } from './types'
+import type { IrisRow } from './types'
 
 export const IRIS_FIELDS = [
   'sepal_length',
@@ -8,18 +8,22 @@ export const IRIS_FIELDS = [
   'petal_width'
 ] as const
 
-export type ParseResult =
+export type ParseRowResult =
   | { ok: true, sample: IrisSample }
   | { ok: false, error: string }
 
-export function parseIrisForm(form: IrisForm): ParseResult {
+export type ParseRowsResult =
+  | { ok: true, samples: IrisSample[] }
+  | { ok: false, error: string }
+
+export function parseIrisRow(row: IrisRow): ParseRowResult {
   const sample = {} as IrisSample
 
   for (const field of IRIS_FIELDS) {
-    const raw = form[field].trim()
+    const raw = row[field].trim()
 
     if (raw === '') {
-      return { ok: false, error: 'Заполните все четыре признака.' }
+      return { ok: false, error: 'Заполните все четыре признака в каждой строке.' }
     }
 
     const value = Number(raw)
@@ -36,4 +40,24 @@ export function parseIrisForm(form: IrisForm): ParseResult {
   }
 
   return { ok: true, sample }
+}
+
+export function parseIrisRows(rows: IrisRow[]): ParseRowsResult {
+  if (rows.length === 0) {
+    return { ok: false, error: 'Добавьте хотя бы одну строку.' }
+  }
+
+  const samples: IrisSample[] = []
+
+  for (const row of rows) {
+    const parsed = parseIrisRow(row)
+
+    if (!parsed.ok) {
+      return { ok: false, error: parsed.error }
+    }
+
+    samples.push(parsed.sample)
+  }
+
+  return { ok: true, samples }
 }

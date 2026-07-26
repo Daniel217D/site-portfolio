@@ -3,58 +3,85 @@ import type { IrisApiResponse, IrisSample } from '~/shared/api/iris'
 import { requestIris } from '~/shared/api/iris'
 import { useApiConfig } from '~/shared/config/api'
 import { mapIrisResponse } from './mapResponse'
-import { parseIrisForm } from './validation'
-import type { DemoRequestState, IrisForm } from './types'
+import { parseIrisRows } from './validation'
+import type { DemoRequestState, IrisRow } from './types'
 
-export type IrisRequestFn = (sample: IrisSample) => Promise<IrisApiResponse>
+export type IrisRequestFn = (samples: IrisSample[]) => Promise<IrisApiResponse>
 
 export interface UseIrisDemoOptions {
   request?: IrisRequestFn
 }
 
-function createForm(): IrisForm {
+export function createRow(overrides: Partial<IrisRow> = {}): IrisRow {
   return {
-    sepal_length: '5.1',
-    sepal_width: '3.5',
-    petal_length: '1.4',
-    petal_width: '0.2'
+    sepal_length: '',
+    sepal_width: '',
+    petal_length: '',
+    petal_width: '',
+    ...overrides
   }
 }
 
+function createDefaultRows(): IrisRow[] {
+  return [
+    createRow({ sepal_length: '5.1', sepal_width: '3.5', petal_length: '1.4', petal_width: '0.2' })
+  ]
+}
+
 export function useIrisDemo(options: UseIrisDemoOptions = {}) {
-  const form = reactive<IrisForm>(createForm())
+  const rows = reactive<IrisRow[]>(createDefaultRows())
   const state = reactive<DemoRequestState>({
     status: 'idle',
-    species: '',
-    error: ''
+    error: '',
+    results: []
   })
 
   const request: IrisRequestFn =
-    options.request ?? ((sample) => requestIris(useApiConfig(), sample))
+    options.request ?? ((samples) => requestIris(useApiConfig(), samples))
 
-  const canSubmit = computed(() => state.status !== 'loading')
+  const canSubmit = computed(() => state.status !== 'loading' && rows.length > 0)
+
+  function resetOutput() {
+    state.status = 'idle'
+    state.error = ''
+    state.results = []
+  }
+
+  function addRow() {
+    rows.push(createRow())
+    resetOutput()
+  }
+
+  function removeRow(index: number) {
+    if (rows.length <= 1) {
+      return
+    }
+
+    rows.splice(index, 1)
+    resetOutput()
+  }
 
   async function submit() {
     if (state.status === 'loading') {
       return
     }
 
-    const parsed = parseIrisForm(form)
+    const parsed = parseIrisRows(rows)
 
     if (!parsed.ok) {
       state.status = 'error'
-      state.species = ''
+      state.results = []
       state.error = parsed.error
       return
     }
 
     state.status = 'loading'
-    state.species = ''
+    state.results = []
     state.error = ''
 
     try {
-      const response = await request(parsed.sample)
-      state.species = mapIrisResponse(response)
+      const response = await request(parsed.samples)
+      state.results = mapIrisResponse(response, parsed.samples.length)
       state.status = 'success'
     } catch (error) {
       state.error =
@@ -65,5 +92,5 @@ export function useIrisDemo(options: UseIrisDemoOptions = {}) {
     }
   }
 
-  return { form, state, canSubmit, submit }
+  return { rows, state, canSubmit, addRow, removeRow, submit }
 }
